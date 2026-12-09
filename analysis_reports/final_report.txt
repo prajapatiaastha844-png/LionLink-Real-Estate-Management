@@ -1,0 +1,30 @@
+LIONLINK STATISTICAL ANALYSIS REPORT
+
+Total Properties: 0
+Total Customers: 0
+Total Brokers: 0
+Total Bookings: 0
+Booking-level joined observations: 0
+
+Univariate analysis:
+- Numerical: descriptive statistics, skewness, kurtosis, IQR outlier counts.
+- Categorical: complete frequency and percentage distributions.
+- Dates: missingness, range, and month-level observation counts.
+
+Multivariate analysis:
+- Pairwise Pearson and Spearman correlations for numerical variables.
+- Numerical summaries across categorical groups.
+- Categorical contingency tables with chi-square statistics and Cramer's V.
+- Booking-level analysis joined to property, customer, and broker attributes.
+- Distribution plots and numerical correlation heatmaps where data permits.
+
+Identifiers, free-text, and direct personal/contact fields are excluded from statistical summaries. Numeric foreign keys are treated as identifiers, not measurements.
+
+Output files:
+- all_categorical_statistics.csv
+- all_numerical_statistics.csv
+- categorical_associations.csv
+- categorical_numerical_relationships.csv
+- date_statistics.csv
+- monthly_date_distribution.csv
+- numerical_correlations.csv

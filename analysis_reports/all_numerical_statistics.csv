@@ -1,0 +1,6 @@
+Dataset,Variable,Count,Missing,Mean,Standard Deviation,Minimum,25%,Median,75%,Maximum,Skewness,Kurtosis,IQR,IQR Outliers
+Properties,price,0,0,,,,,,,,,,,0
+Properties,area,0,0,,,,,,,,,,,0
+Properties,bedrooms,0,0,,,,,,,,,,,0
+Properties,bathrooms,0,0,,,,,,,,,,,0
+Brokers,experience,0,0,,,,,,,,,,,0
