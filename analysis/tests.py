@@ -262,6 +262,34 @@ class RunAnalysisCommandTests(TestCase):
                 "booking_relationships_comprehensive_correlation_heatmaps.png",
                 "booking_relationships_vif_multicollinearity.png",
                 "correlation_and_multicollinearity_report.txt",
+                "outlier_detection_summary.csv",
+                "outlier_model_impact.csv",
+                "outlier_analysis_and_mitigation_report.txt",
+                "properties_outlier_advanced_boxplots.png",
+                "booking_relationships_outlier_advanced_boxplots.png",
+                "properties_outlier_scatterplots.png",
+                "properties_outlier_distribution_comparison.png",
             ):
                 self.assertTrue((output_dir / expected_file).is_file(), expected_file)
+
+            with (output_dir / "outlier_detection_summary.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                out_summary = list(csv.DictReader(file))
+            price_sum = next(
+                row
+                for row in out_summary
+                if row["Dataset"] == "Properties" and row["Variable"] == "price"
+            )
+            self.assertGreater(int(price_sum["IQR (1.5x) Outliers"]), 0)
+            self.assertGreater(int(price_sum["Modified Z (|M|>3.5) Outliers"]), 0)
+
+            with (output_dir / "outlier_model_impact.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                impact = list(csv.DictReader(file))
+            self.assertEqual(len(impact), 5)
+            log_row = next(r for r in impact if r["Strategy"].startswith("Log-Target OLS"))
+            raw_row = next(r for r in impact if r["Strategy"].startswith("Baseline OLS"))
+            self.assertGreater(float(log_row["CV R2"]), float(raw_row["CV R2"]))
 

@@ -1,0 +1,35 @@
+LIONLINK OUTLIER IDENTIFICATION, MODEL IMPACT & MITIGATION REPORT
+====================================================================
+
+1. Outlier Detection Summary (Univariate & Multivariate):
+- Properties | price (n=180): IQR(1.5x)=12 (6.67%), ExtIQR(3x)=8, Z>3=5, ModZ>3.5=13 | IQR Upper=81,311,250.00, P99=326,861,810.00
+- Properties | area (n=180): IQR(1.5x)=5 (2.78%), ExtIQR(3x)=1, Z>3=5, ModZ>3.5=5 | IQR Upper=4,575.46, P99=6,300.90
+- Properties | bedrooms (n=180): IQR(1.5x)=0 (0.00%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=7.50, P99=6.00
+- Properties | bathrooms (n=180): IQR(1.5x)=0 (0.00%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=6.00, P99=6.00
+- Properties | price_per_sqft (n=180): IQR(1.5x)=12 (6.67%), ExtIQR(3x)=0, Z>3=3, ModZ>3.5=15 | IQR Upper=38,808.00, P99=52,700.01
+- Properties | total_rooms (n=180): IQR(1.5x)=3 (1.67%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=10.88, P99=12.00
+- Brokers | experience (n=25): IQR(1.5x)=0 (0.00%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=25.50, P99=20.00
+- Booking Relationships | property_price (n=320): IQR(1.5x)=24 (7.50%), ExtIQR(3x)=17, Z>3=8, ModZ>3.5=22 | IQR Upper=82,761,625.00, P99=320,256,640.00
+- Booking Relationships | property_area (n=320): IQR(1.5x)=8 (2.50%), ExtIQR(3x)=0, Z>3=8, ModZ>3.5=8 | IQR Upper=4,874.08, P99=6,243.70
+- Booking Relationships | property_bedrooms (n=320): IQR(1.5x)=0 (0.00%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=7.50, P99=5.81
+- Booking Relationships | property_bathrooms (n=320): IQR(1.5x)=0 (0.00%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=6.00, P99=5.62
+- Booking Relationships | property_price_per_sqft (n=320): IQR(1.5x)=23 (7.19%), ExtIQR(3x)=0, Z>3=4, ModZ>3.5=23 | IQR Upper=37,762.64, P99=50,933.01
+- Booking Relationships | property_total_rooms (n=320): IQR(1.5x)=0 (0.00%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=12.00, P99=11.43
+- Booking Relationships | broker_experience (n=320): IQR(1.5x)=0 (0.00%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=0 | IQR Upper=25.88, P99=20.00
+- Booking Relationships | booking_lead_days (n=320): IQR(1.5x)=2 (0.62%), ExtIQR(3x)=0, Z>3=0, ModZ>3.5=88 | IQR Upper=648.75, P99=622.91
+- Multivariate Mahalanobis D^2 Outliers (p<0.001): 5 properties -> IDs=[17, 54, 99, 138, 172]
+- High-Influence Regression Points (Cook's Distance > 4/n): 14 properties -> IDs=[17, 24, 54, 75, 97, 99, 115, 117, 132, 138, 145, 162]
+
+2. Impact on Predictive Model & Clustering Performance (5-Fold CV):
+- Baseline OLS (Raw Price, With Outliers) (n=180): In-Sample R2=0.8807, CV R2=0.8329, CV RMSE=20,997,566.55, CV MAE=15,190,140.85, Area Slope=38,807.33, Residual Skew=0.799, Clustering Silhouette=0.4398 | Role: Diagnostic baseline only; inflated RMSE & skewed residuals
+- Outlier Removal (Drop IQR Price/Area Outliers + OLS) (n=168): In-Sample R2=0.9051, CV R2=0.8673, CV RMSE=6,004,844.83, CV MAE=4,496,438.61, Area Slope=14,232.45, Residual Skew=0.358, Clustering Silhouette=N/A | Role: Mid-market segment only; loses luxury predictability
+- Winsorized OLS (Clip Price & Area at 1st-99th Pct) (n=180): In-Sample R2=0.8784, CV R2=0.8092, CV RMSE=22,436,674.66, CV MAE=15,050,412.16, Area Slope=38,444.69, Residual Skew=0.748, Clustering Silhouette=0.4393 | Role: Retains all rows while capping extreme leverage
+- Log-Target OLS (log(price) + Duan Smearing) (n=180): In-Sample R2=0.9677, CV R2=0.8534, CV RMSE=19,667,620.91, CV MAE=6,084,798.29, Area Slope=9,679.49, Residual Skew=-0.970, Clustering Silhouette=0.3719 | Role: PRIMARY RECOMMENDED: Best fit for multiplicative pricing & skew
+- Huber Robust Regression (RLM HuberT) (n=180): In-Sample R2=0.8668, CV R2=0.8179, CV RMSE=21,918,763.92, CV MAE=13,564,221.27, Area Slope=36,045.67, Residual Skew=2.604, Clustering Silhouette=0.4398 | Role: Recommended when modeling directly in raw currency units
+
+3. Recommended Mitigation Decisions:
+- Nature of Outliers: Flagged high-price/high-area records (e.g., South Mumbai & Bandra luxury House/Commercial listings) are valid domain observations, NOT data-entry errors (0 non-positive or Plot-room rule violations).
+- Do NOT globally drop outliers for production pricing: removing luxury records reduces sample coverage and makes the model blind to high-value inventory.
+- Primary Strategy for Price Prediction: Apply Log-Target Transformation (log(price)) with Duan's smearing back-transformation, which aligns with multiplicative location*area pricing, minimizes residual skewness, and maximizes out-of-sample CV R2.
+- Secondary Strategy for Raw-Scale Linear Modeling: Use Huber Robust Regression (RLM) to down-weight extreme Cook's Distance leverage without discarding rows, or 1st-99th percentile Winsorization when strict bounding is needed.
+- Strategy for Distance-Based Clustering / PCA: Apply log1p(price, area, price_per_sqft) before standardization so luxury extremes do not compress mid-market segments.

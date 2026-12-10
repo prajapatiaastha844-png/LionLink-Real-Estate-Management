@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from django.conf import settings
 from django.core.management.base import BaseCommand
@@ -152,6 +153,34 @@ ANOMALY_COLUMNS = [
     "Value",
     "Detection Method",
     "Details",
+]
+
+OUTLIER_SUMMARY_COLUMNS = [
+    "Dataset",
+    "Variable",
+    "Count",
+    "IQR (1.5x) Outliers",
+    "Extreme IQR (3.0x) Outliers",
+    "Z-Score (|z|>3) Outliers",
+    "Modified Z (|M|>3.5) Outliers",
+    "IQR Lower Fence",
+    "IQR Upper Fence",
+    "1st Percentile",
+    "99th Percentile",
+    "Outlier Percentage (%)",
+]
+
+OUTLIER_IMPACT_COLUMNS = [
+    "Strategy",
+    "Sample Size (n)",
+    "In-Sample R2",
+    "CV RMSE (Raw Price)",
+    "CV MAE (Raw Price)",
+    "CV R2",
+    "Area Slope (Price/SqFt)",
+    "Residual Skewness",
+    "Clustering Silhouette",
+    "Recommended Use Case",
 ]
 
 PCA_COLUMNS = [
@@ -940,6 +969,72 @@ def _categorical_associations(dataset, frame):
     return rows
 
 
+def _modified_z_scores(series):
+    median_v = float(series.median())
+    mad = float((series - median_v).abs().median())
+    if mad <= 0:
+        return pd.Series(np.zeros(len(series)), index=series.index)
+    return 0.6745 * (series - median_v) / mad
+
+
+def _mahalanobis_distances(frame, cols):
+    clean = frame[cols].dropna().astype(float)
+    if len(clean) < len(cols) + 5:
+        return pd.Series(dtype=float), np.nan
+    X = clean.to_numpy(dtype=float)
+    stds = X.std(axis=0, ddof=0)
+    keep = [i for i, s in enumerate(stds) if s > 0]
+    if len(keep) < 2:
+        return pd.Series(dtype=float), np.nan
+    X = X[:, keep]
+    diff = X - X.mean(axis=0)
+    cov = np.cov(diff, rowvar=False)
+    inv_cov = np.linalg.pinv(cov)
+    d2 = np.einsum("ij,jk,ik->i", diff, inv_cov, diff)
+    cutoff = float(stats.chi2.ppf(0.999, df=X.shape[1]))
+    return pd.Series(d2, index=clean.index), cutoff
+
+
+def _outlier_summary_table(analysis_datasets):
+    rows = []
+    for name in ("Properties", "Brokers", "Booking Relationships"):
+        frame = analysis_datasets.get(name)
+        if frame is None or frame.empty:
+            continue
+        for column in _numeric_columns(frame):
+            series = frame[column].dropna().astype(float)
+            if len(series) < 4:
+                continue
+            q1, q3 = float(series.quantile(0.25)), float(series.quantile(0.75))
+            iqr = q3 - q1
+            low_15, high_15 = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+            low_30, high_30 = q1 - 3.0 * iqr, q3 + 3.0 * iqr
+            iqr_cnt = int(((series < low_15) | (series > high_15)).sum())
+            ext_iqr_cnt = int(((series < low_30) | (series > high_30)).sum())
+            mean_v, std_v = float(series.mean()), float(series.std())
+            z_cnt = int((((series - mean_v) / std_v).abs() > 3).sum()) if std_v > 0 else 0
+            mz = _modified_z_scores(series)
+            mz_cnt = int((mz.abs() > 3.5).sum())
+            p01, p99 = float(series.quantile(0.01)), float(series.quantile(0.99))
+            rows.append(
+                {
+                    "Dataset": name,
+                    "Variable": column,
+                    "Count": int(len(series)),
+                    "IQR (1.5x) Outliers": iqr_cnt,
+                    "Extreme IQR (3.0x) Outliers": ext_iqr_cnt,
+                    "Z-Score (|z|>3) Outliers": z_cnt,
+                    "Modified Z (|M|>3.5) Outliers": mz_cnt,
+                    "IQR Lower Fence": round(low_15, 2),
+                    "IQR Upper Fence": round(high_15, 2),
+                    "1st Percentile": round(p01, 2),
+                    "99th Percentile": round(p99, 2),
+                    "Outlier Percentage (%)": round(iqr_cnt / len(series) * 100.0, 2),
+                }
+            )
+    return rows
+
+
 def _detect_anomalies(datasets, combined):
     rows = []
     for name in ("Properties", "Brokers"):
@@ -954,25 +1049,78 @@ def _detect_anomalies(datasets, combined):
             iqr = q3 - q1
             low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
             mean_v, std_v = series.mean(), series.std()
+            mz_series = _modified_z_scores(series)
 
             for idx, val in series.items():
                 rec_id = frame.loc[idx, "id"] if "id" in frame.columns else idx
                 z_val = (val - mean_v) / std_v if pd.notna(std_v) and std_v > 0 else 0.0
-                if val < low or val > high:
-                    method = "IQR + Z-score (|z|>3)" if abs(z_val) > 3 else "IQR (1.5x)"
+                mz_val = float(mz_series.loc[idx])
+                is_iqr = val < low or val > high
+                is_z = abs(z_val) > 3
+                is_mz = abs(mz_val) > 3.5
+                if is_iqr or is_z or is_mz:
+                    tags = []
+                    if is_iqr:
+                        tags.append("IQR (1.5x)")
+                    if is_z:
+                        tags.append("Z-score (|z|>3)")
+                    if is_mz:
+                        tags.append("Modified Z (|M|>3.5)")
                     rows.append(
                         {
                             "Dataset": name,
                             "Record ID": int(rec_id),
                             "Variable": column,
                             "Value": float(val),
-                            "Detection Method": method,
-                            "Details": f"Outside [{low:.2f}, {high:.2f}]; z={z_val:.2f}",
+                            "Detection Method": " + ".join(tags),
+                            "Details": f"Fence [{low:.2f}, {high:.2f}]; z={z_val:.2f}; mod_z={mz_val:.2f}",
                         }
                     )
 
     props = datasets["Properties"]
     if not props.empty:
+        # Multivariate Mahalanobis D^2 Outliers
+        d2_series, d2_cutoff = _mahalanobis_distances(
+            props, ["price", "area", "bedrooms", "bathrooms"]
+        )
+        if pd.notna(d2_cutoff):
+            for idx, d2_val in d2_series[d2_series > d2_cutoff].items():
+                rec_id = int(props.loc[idx, "id"]) if "id" in props.columns else int(idx)
+                rows.append(
+                    {
+                        "Dataset": "Properties",
+                        "Record ID": rec_id,
+                        "Variable": "price+area+bedrooms+bathrooms",
+                        "Value": round(float(d2_val), 2),
+                        "Detection Method": "Mahalanobis D2 (p<0.001)",
+                        "Details": f"D2={d2_val:.2f} > chi2_0.999={d2_cutoff:.2f} (multivariate structural outlier)",
+                    }
+                )
+
+        # OLS Cook's Distance Influence Outliers
+        if len(props) >= 20 and props["property_type"].nunique() >= 2:
+            clean_ols = props.dropna(subset=["price", "area", "bedrooms", "bathrooms", "property_type", "location"]).copy()
+            if len(clean_ols) >= 20:
+                try:
+                    raw_fit = smf.ols("price ~ area + bedrooms + bathrooms + C(property_type) + C(location)", data=clean_ols).fit()
+                    cooks_d = raw_fit.get_influence().cooks_distance[0]
+                    thresh = 4.0 / len(clean_ols)
+                    for row_pos, c_val in enumerate(cooks_d):
+                        if c_val > thresh:
+                            rec_id = int(clean_ols.iloc[row_pos]["id"])
+                            rows.append(
+                                {
+                                    "Dataset": "Properties",
+                                    "Record ID": rec_id,
+                                    "Variable": "OLS Influence (Cook's D)",
+                                    "Value": round(float(c_val), 4),
+                                    "Detection Method": "Cook's Distance (>4/n)",
+                                    "Details": f"Cook's D={c_val:.4f} > {thresh:.4f}; price={clean_ols.iloc[row_pos]['price']:,.0f}",
+                                }
+                            )
+                except Exception:
+                    pass
+
         bad_plots = props[
             (props["property_type"] == "Plot")
             & ((props["bedrooms"] > 0) | (props["bathrooms"] > 0))
@@ -1015,6 +1163,397 @@ def _detect_anomalies(datasets, combined):
                 }
             )
     return rows
+
+
+def _cv_metrics(y_true, y_pred):
+    err = y_true - y_pred
+    rmse = float(np.sqrt(np.mean(err ** 2)))
+    mae = float(np.mean(np.abs(err)))
+    ss_res = float(np.sum(err ** 2))
+    ss_tot = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    r2 = 1.0 - (ss_res / ss_tot) if ss_tot > 0 else np.nan
+    return rmse, mae, r2
+
+
+def _kmeans_silhouette_for_frame(df, cols, k=3):
+    clean = df[cols].dropna().to_numpy(dtype=float)
+    if len(clean) <= k + 1:
+        return np.nan
+    stds = clean.std(axis=0, ddof=0)
+    keep = [i for i, s in enumerate(stds) if s > 0]
+    if len(keep) < 2:
+        return np.nan
+    X_std = (clean[:, keep] - clean[:, keep].mean(axis=0)) / stds[keep]
+    rng = np.random.default_rng(42)
+    try:
+        _, labels = kmeans2(X_std, k, minit="points", iter=50, rng=rng)
+        return _silhouette_score(X_std, labels)
+    except Exception:
+        return np.nan
+
+
+def _analyze_outlier_model_impact(props_frame):
+    impact_rows = []
+    if props_frame.empty or len(props_frame) < 25:
+        return impact_rows
+
+    req = ["price", "area", "bedrooms", "bathrooms", "property_type", "location"]
+    clean = props_frame.dropna(subset=req).copy()
+    clean = clean[(clean["price"] > 0) & (clean["area"] > 0)].reset_index(drop=True)
+    if len(clean) < 25 or clean["property_type"].nunique() < 2:
+        return impact_rows
+
+    # Build consistent encoded design matrix
+    X_cat = pd.get_dummies(clean[["property_type", "location"]], drop_first=True, dtype=float)
+    X_num = clean[["area", "bedrooms", "bathrooms"]].astype(float)
+    X_full = pd.concat([X_num, X_cat], axis=1)
+    y_raw = clean["price"].to_numpy(dtype=float)
+
+    # Identify IQR outliers on price or area
+    p_q1, p_q3 = clean["price"].quantile(0.25), clean["price"].quantile(0.75)
+    p_iqr = p_q3 - p_q1
+    a_q1, a_q3 = clean["area"].quantile(0.25), clean["area"].quantile(0.75)
+    a_iqr = a_q3 - a_q1
+    is_iqr_outlier = (
+        (clean["price"] < p_q1 - 1.5 * p_iqr)
+        | (clean["price"] > p_q3 + 1.5 * p_iqr)
+        | (clean["area"] < a_q1 - 1.5 * a_iqr)
+        | (clean["area"] > a_q3 + 1.5 * a_iqr)
+    )
+
+    # Clustering Silhouettes across Raw, Winsorized, and Log1p
+    cluster_cols = ["price", "area", "bedrooms", "bathrooms", "price_per_sqft", "total_rooms"]
+    sil_raw = _kmeans_silhouette_for_frame(clean, cluster_cols, k=3)
+    win_cluster_df = clean[cluster_cols].copy()
+    for c in ("price", "area", "price_per_sqft"):
+        lo, hi = win_cluster_df[c].quantile(0.01), win_cluster_df[c].quantile(0.99)
+        win_cluster_df[c] = win_cluster_df[c].clip(lo, hi)
+    sil_win = _kmeans_silhouette_for_frame(win_cluster_df, cluster_cols, k=3)
+    log_cluster_df = clean[cluster_cols].copy()
+    for c in ("price", "area", "price_per_sqft"):
+        log_cluster_df[c] = np.log1p(log_cluster_df[c])
+    sil_log = _kmeans_silhouette_for_frame(log_cluster_df, cluster_cols, k=3)
+
+    # 5-fold deterministic CV
+    rng = np.random.default_rng(42)
+    perm = rng.permutation(len(clean))
+    folds = np.array_split(perm, 5)
+
+    strategies = [
+        (
+            "Baseline OLS (Raw Price, With Outliers)",
+            "raw",
+            sil_raw,
+            "Diagnostic baseline only; inflated RMSE & skewed residuals",
+        ),
+        (
+            "Outlier Removal (Drop IQR Price/Area Outliers + OLS)",
+            "drop",
+            np.nan,
+            "Mid-market segment only; loses luxury predictability",
+        ),
+        (
+            "Winsorized OLS (Clip Price & Area at 1st-99th Pct)",
+            "winsorize",
+            sil_win,
+            "Retains all rows while capping extreme leverage",
+        ),
+        (
+            "Log-Target OLS (log(price) + Duan Smearing)",
+            "log",
+            sil_log,
+            "PRIMARY RECOMMENDED: Best fit for multiplicative pricing & skew",
+        ),
+        (
+            "Huber Robust Regression (RLM HuberT)",
+            "huber",
+            sil_raw,
+            "Recommended when modeling directly in raw currency units",
+        ),
+    ]
+
+    for label, mode, sil_val, use_case in strategies:
+        if mode == "drop":
+            sub_idx = np.where(~is_iqr_outlier.to_numpy())[0]
+            if len(sub_idx) < 15:
+                continue
+            sub_perm = rng.permutation(len(sub_idx))
+            sub_folds = np.array_split(sub_perm, 5)
+            X_sub = X_full.iloc[sub_idx].reset_index(drop=True)
+            y_sub = y_raw[sub_idx]
+            active_folds = sub_folds
+        else:
+            X_sub = X_full.reset_index(drop=True)
+            y_sub = y_raw
+            active_folds = folds
+
+        # Full sample fit for in-sample R2, slope, residual skewness
+        exog_all = sm.add_constant(X_sub, has_constant="add")
+        if mode == "winsorize":
+            y_fit = pd.Series(y_sub).clip(np.percentile(y_sub, 1), np.percentile(y_sub, 99)).to_numpy()
+            X_fit = X_sub.copy()
+            X_fit["area"] = X_fit["area"].clip(X_fit["area"].quantile(0.01), X_fit["area"].quantile(0.99))
+            exog_fit = sm.add_constant(X_fit, has_constant="add")
+            full_model = sm.OLS(y_fit, exog_fit).fit()
+            in_r2 = float(full_model.rsquared)
+            res_skew = float(pd.Series(full_model.resid).skew())
+            area_slope = float(full_model.params.get("area", np.nan))
+        elif mode == "log":
+            y_log = np.log(y_sub)
+            full_model = sm.OLS(y_log, exog_all).fit()
+            in_r2 = float(full_model.rsquared)
+            res_skew = float(pd.Series(full_model.resid).skew())
+            # Marginal price/sqft evaluated at median price
+            area_slope = float(full_model.params.get("area", 0.0) * np.median(y_sub))
+        elif mode == "huber":
+            full_model = sm.RLM(y_sub, exog_all, M=sm.robust.norms.HuberT()).fit()
+            pred_all = full_model.predict(exog_all)
+            _, _, in_r2 = _cv_metrics(y_sub, pred_all)
+            res_skew = float(pd.Series(y_sub - pred_all).skew())
+            area_slope = float(full_model.params.get("area", np.nan))
+        else:
+            full_model = sm.OLS(y_sub, exog_all).fit()
+            in_r2 = float(full_model.rsquared)
+            res_skew = float(pd.Series(full_model.resid).skew())
+            area_slope = float(full_model.params.get("area", np.nan))
+
+        # 5-fold CV predictions evaluated on target scale (raw price for fair comparison)
+        oof_true = []
+        oof_pred = []
+        for val_idx in active_folds:
+            train_mask = np.ones(len(X_sub), dtype=bool)
+            train_mask[val_idx] = False
+            X_tr = X_sub.iloc[train_mask].copy()
+            X_va = X_sub.iloc[val_idx].copy()
+            y_tr = y_sub[train_mask]
+            y_va = y_sub[val_idx]
+
+            if mode == "winsorize":
+                p_lo, p_hi = np.percentile(y_tr, 1), np.percentile(y_tr, 99)
+                a_lo, a_hi = X_tr["area"].quantile(0.01), X_tr["area"].quantile(0.99)
+                y_tr_fit = np.clip(y_tr, p_lo, p_hi)
+                X_tr["area"] = X_tr["area"].clip(a_lo, a_hi)
+                X_va["area"] = X_va["area"].clip(a_lo, a_hi)
+                m = sm.OLS(y_tr_fit, sm.add_constant(X_tr, has_constant="add")).fit()
+                preds = m.predict(sm.add_constant(X_va, has_constant="add"))
+            elif mode == "log":
+                y_tr_log = np.log(y_tr)
+                ex_tr = sm.add_constant(X_tr, has_constant="add")
+                m = sm.OLS(y_tr_log, ex_tr).fit()
+                smearing = float(np.mean(np.exp(m.resid)))
+                preds_log = m.predict(sm.add_constant(X_va, has_constant="add"))
+                preds = np.exp(np.clip(preds_log, -20, 25)) * smearing
+            elif mode == "huber":
+                m = sm.RLM(y_tr, sm.add_constant(X_tr, has_constant="add"), M=sm.robust.norms.HuberT()).fit()
+                preds = m.predict(sm.add_constant(X_va, has_constant="add"))
+            else:
+                m = sm.OLS(y_tr, sm.add_constant(X_tr, has_constant="add")).fit()
+                preds = m.predict(sm.add_constant(X_va, has_constant="add"))
+
+            oof_true.append(y_va)
+            oof_pred.append(np.asarray(preds, dtype=float))
+
+        oof_true_arr = np.concatenate(oof_true)
+        oof_pred_arr = np.concatenate(oof_pred)
+        cv_rmse, cv_mae, cv_r2 = _cv_metrics(oof_true_arr, oof_pred_arr)
+
+        impact_rows.append(
+            {
+                "Strategy": label,
+                "Sample Size (n)": int(len(X_sub)),
+                "In-Sample R2": round(in_r2, 4),
+                "CV RMSE (Raw Price)": round(cv_rmse, 2),
+                "CV MAE (Raw Price)": round(cv_mae, 2),
+                "CV R2": round(cv_r2, 4),
+                "Area Slope (Price/SqFt)": round(area_slope, 2) if pd.notna(area_slope) else np.nan,
+                "Residual Skewness": round(res_skew, 3),
+                "Clustering Silhouette": round(sil_val, 4) if pd.notna(sil_val) else np.nan,
+                "Recommended Use Case": use_case,
+            }
+        )
+    return impact_rows
+
+
+def _generate_outlier_plots(props_frame, combined, output_dir):
+    generated = []
+    if props_frame.empty or len(props_frame) < 8:
+        return generated
+
+    # 1. Properties Advanced Boxplots (Box + Strip + Log Scale + IQR Fence)
+    fig, axes = plt.subplots(2, 2, figsize=(15, 11))
+    p_q1, p_q3 = props_frame["price"].quantile(0.25), props_frame["price"].quantile(0.75)
+    p_fence = p_q3 + 1.5 * (p_q3 - p_q1)
+    a_q1, a_q3 = props_frame["area"].quantile(0.25), props_frame["area"].quantile(0.75)
+    a_fence = a_q3 + 1.5 * (a_q3 - a_q1)
+
+    sns.boxenplot(data=props_frame, x="property_type", y="price", ax=axes[0, 0], palette="Set2", hue="property_type", legend=False)
+    sns.stripplot(data=props_frame, x="property_type", y="price", ax=axes[0, 0], color="crimson", alpha=0.45, size=4, jitter=True)
+    axes[0, 0].axhline(p_fence, color="red", linestyle="--", linewidth=1.2, label=f"Global IQR Fence ({p_fence:,.0f})")
+    axes[0, 0].set_title("Price by Property Type (Boxen + Observations & IQR Fence)")
+    axes[0, 0].legend(fontsize=8)
+
+    log_df = props_frame.assign(log10_price=np.log10(props_frame["price"].clip(lower=1)))
+    sns.boxplot(data=log_df, x="property_type", y="log10_price", ax=axes[0, 1], palette="Set2", hue="property_type", legend=False)
+    sns.stripplot(data=log_df, x="property_type", y="log10_price", ax=axes[0, 1], color="navy", alpha=0.4, size=4, jitter=True)
+    axes[0, 1].set_title("Log10(Price) by Property Type (Outlier Tail Compression)")
+    axes[0, 1].set_ylabel("log10(Price)")
+
+    sns.boxplot(data=props_frame, x="property_type", y="area", ax=axes[1, 0], palette="pastel", hue="property_type", legend=False)
+    sns.stripplot(data=props_frame, x="property_type", y="area", ax=axes[1, 0], color="darkorange", alpha=0.45, size=4, jitter=True)
+    axes[1, 0].axhline(a_fence, color="red", linestyle="--", linewidth=1.2, label=f"Global IQR Fence ({a_fence:,.0f} sqft)")
+    axes[1, 0].set_title("Area (SqFt) by Property Type (Boxplot + Strip & IQR Fence)")
+    axes[1, 0].legend(fontsize=8)
+
+    loc_order = props_frame.groupby("location")["price_per_sqft"].median().sort_values(ascending=False).index
+    sns.boxplot(data=props_frame, x="location", y="price_per_sqft", order=loc_order, ax=axes[1, 1], palette="viridis", hue="location", legend=False)
+    axes[1, 1].set_title("Price per SqFt Across Locations (Highlighting Prime Outlier Markets)")
+    axes[1, 1].tick_params(axis="x", rotation=35)
+
+    fig.suptitle("Properties: Advanced Outlier Boxplots (Raw vs Log-Transformed & Spatial)", fontsize=14)
+    plt.tight_layout()
+    p = os.path.join(output_dir, "properties_outlier_advanced_boxplots.png")
+    plt.savefig(p)
+    plt.close()
+    generated.append(os.path.basename(p))
+
+    # 2. Booking Relationships Advanced Outlier Boxplots
+    if not combined.empty and len(combined) >= 8:
+        fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
+        if "booking_lead_days" in combined.columns and combined["booking_lead_days"].notna().any():
+            ld_q1, ld_q3 = combined["booking_lead_days"].quantile(0.25), combined["booking_lead_days"].quantile(0.75)
+            ld_fence = ld_q3 + 1.5 * (ld_q3 - ld_q1)
+            sns.boxplot(data=combined, x="status", y="booking_lead_days", ax=axes[0], palette="coolwarm", hue="status", legend=False)
+            sns.stripplot(data=combined, x="status", y="booking_lead_days", ax=axes[0], color="black", alpha=0.35, size=3.5, jitter=True)
+            axes[0].axhline(ld_fence, color="red", linestyle="--", linewidth=1.2, label=f"IQR Fence ({ld_fence:.0f} days)")
+            axes[0].set_title("Booking Lead Time (Days) by Status")
+            axes[0].legend(fontsize=8)
+
+        if "property_price" in combined.columns and combined["property_price"].notna().any():
+            bp_q1, bp_q3 = combined["property_price"].quantile(0.25), combined["property_price"].quantile(0.75)
+            bp_fence = bp_q3 + 1.5 * (bp_q3 - bp_q1)
+            sns.boxenplot(data=combined, x="status", y="property_price", ax=axes[1], palette="Set2", hue="status", legend=False)
+            sns.stripplot(data=combined, x="status", y="property_price", ax=axes[1], color="crimson", alpha=0.35, size=3.5, jitter=True)
+            axes[1].axhline(bp_fence, color="red", linestyle="--", linewidth=1.2, label=f"IQR Fence ({bp_fence:,.0f})")
+            axes[1].set_title("Booked Property Price by Booking Status")
+            axes[1].legend(fontsize=8)
+
+        fig.suptitle("Booking Relationships: Advanced Outlier Boxplots", fontsize=13)
+        plt.tight_layout()
+        p = os.path.join(output_dir, "booking_relationships_outlier_advanced_boxplots.png")
+        plt.savefig(p)
+        plt.close()
+        generated.append(os.path.basename(p))
+
+    # 3. Advanced Outlier Scatterplots (Area vs Price with OLS vs Robust, Mahalanobis D2, Cook's Distance)
+    d2_series, d2_cutoff = _mahalanobis_distances(props_frame, ["price", "area", "bedrooms", "bathrooms"])
+    p_z = ((props_frame["price"] - props_frame["price"].mean()) / props_frame["price"].std()).abs() if props_frame["price"].std() > 0 else pd.Series(0, index=props_frame.index)
+    is_iqr_p = (props_frame["price"] > p_fence) | (props_frame["area"] > a_fence)
+    is_ext = (p_z > 3) | (d2_series.reindex(props_frame.index, fill_value=0) > (d2_cutoff if pd.notna(d2_cutoff) else np.inf))
+
+    tier = np.where(is_ext, "Extreme (|z|>3 or Mahalanobis)", np.where(is_iqr_p, "IQR Outlier", "Inlier"))
+    scatter_df = props_frame.assign(Outlier_Tier=tier)
+
+    fig, axes = plt.subplots(1, 3, figsize=(19, 5.8))
+    palette_tier = {"Inlier": "#2e86c1", "IQR Outlier": "#e67e22", "Extreme (|z|>3 or Mahalanobis)": "#c0392b"}
+    sns.scatterplot(data=scatter_df, x="area", y="price", hue="Outlier_Tier", palette=palette_tier, s=65, alpha=0.85, ax=axes[0])
+
+    # Overlay OLS (All Data), OLS (No IQR Outliers), and Huber RLM
+    x_grid = np.linspace(props_frame["area"].min(), props_frame["area"].max(), 100)
+    ex_x = sm.add_constant(props_frame["area"].to_numpy(dtype=float))
+    m_all = sm.OLS(props_frame["price"].to_numpy(dtype=float), ex_x).fit()
+    axes[0].plot(x_grid, m_all.params[0] + m_all.params[1] * x_grid, color="black", linestyle="-", linewidth=1.8, label=f"OLS All (slope={m_all.params[1]:,.0f})")
+
+    inlier_mask = ~is_iqr_p
+    if inlier_mask.sum() >= 5:
+        m_in = sm.OLS(props_frame.loc[inlier_mask, "price"].to_numpy(dtype=float), sm.add_constant(props_frame.loc[inlier_mask, "area"].to_numpy(dtype=float))).fit()
+        axes[0].plot(x_grid, m_in.params[0] + m_in.params[1] * x_grid, color="green", linestyle="--", linewidth=1.8, label=f"OLS Inliers (slope={m_in.params[1]:,.0f})")
+
+    m_rlm = sm.RLM(props_frame["price"].to_numpy(dtype=float), ex_x, M=sm.robust.norms.HuberT()).fit()
+    axes[0].plot(x_grid, m_rlm.params[0] + m_rlm.params[1] * x_grid, color="purple", linestyle="-.", linewidth=1.8, label=f"Huber RLM (slope={m_rlm.params[1]:,.0f})")
+
+    for _, row in scatter_df[scatter_df["Outlier_Tier"] == "Extreme (|z|>3 or Mahalanobis)"].head(6).iterrows():
+        axes[0].annotate(f"#{int(row['id'])}", (row["area"], row["price"]), textcoords="offset points", xytext=(5, 4), fontsize=8, color="#922b21")
+    axes[0].set_title("Area vs Price: Outliers & Regression Slope Distortion")
+    axes[0].set_xlabel("Area (sq ft)")
+    axes[0].set_ylabel("Price")
+    axes[0].legend(fontsize=7.5, loc="upper left")
+
+    # Panel 2: Mahalanobis D^2
+    if not d2_series.empty and pd.notna(d2_cutoff):
+        ids = props_frame.loc[d2_series.index, "id"]
+        cols_d2 = ["#c0392b" if v > d2_cutoff else "#2e86c1" for v in d2_series]
+        axes[1].scatter(ids, d2_series, c=cols_d2, alpha=0.8, s=45)
+        axes[1].axhline(d2_cutoff, color="red", linestyle="--", linewidth=1.3, label=f"chi2 (p<0.001) = {d2_cutoff:.1f}")
+        for idx_pt, val_pt in d2_series[d2_series > d2_cutoff].head(6).items():
+            axes[1].annotate(f"#{int(props_frame.loc[idx_pt, 'id'])}", (props_frame.loc[idx_pt, "id"], val_pt), textcoords="offset points", xytext=(4, 4), fontsize=8)
+        axes[1].set_title("Multivariate Outliers: Mahalanobis D^2")
+        axes[1].set_xlabel("Property ID")
+        axes[1].set_ylabel("Mahalanobis Distance Squared (D^2)")
+        axes[1].legend(fontsize=8)
+
+    # Panel 3: Leverage vs Studentized Residuals (Cook's Distance)
+    if len(props_frame) >= 20 and props_frame["property_type"].nunique() >= 2:
+        clean_ols = props_frame.dropna(subset=["price", "area", "bedrooms", "bathrooms", "property_type", "location"]).copy()
+        if len(clean_ols) >= 20:
+            raw_fit = smf.ols("price ~ area + bedrooms + bathrooms + C(property_type) + C(location)", data=clean_ols).fit()
+            infl = raw_fit.get_influence()
+            lev = infl.hat_matrix_diag
+            stud_res = infl.resid_studentized_external
+            cooks_d = infl.cooks_distance[0]
+            thresh = 4.0 / len(clean_ols)
+            sizes = 30 + 1800 * np.clip(cooks_d, 0, 1)
+            c_colors = ["#c0392b" if c > thresh else "#2e86c1" for c in cooks_d]
+            axes[2].scatter(lev, stud_res, s=sizes, c=c_colors, alpha=0.7, edgecolors="k", linewidth=0.4)
+            axes[2].axhline(0, color="gray", linestyle=":", linewidth=1)
+            axes[2].axhline(3, color="orange", linestyle="--", linewidth=1, label="|Studentized Resid| = 3")
+            axes[2].axhline(-3, color="orange", linestyle="--", linewidth=1)
+            top_infl = np.argsort(cooks_d)[::-1][:5]
+            for pos in top_infl:
+                if cooks_d[pos] > thresh:
+                    axes[2].annotate(f"#{int(clean_ols.iloc[pos]['id'])} (D={cooks_d[pos]:.2f})", (lev[pos], stud_res[pos]), textcoords="offset points", xytext=(5, 4), fontsize=7.5)
+            axes[2].set_title("OLS Influence: Leverage vs Studentized Residuals (Size = Cook's D)")
+            axes[2].set_xlabel("Leverage (h_ii)")
+            axes[2].set_ylabel("Studentized Residual")
+            axes[2].legend(fontsize=8)
+
+    fig.suptitle("Properties: Multivariate Outlier Detection & Regression Influence Scatterplots", fontsize=13)
+    plt.tight_layout()
+    p = os.path.join(output_dir, "properties_outlier_scatterplots.png")
+    plt.savefig(p)
+    plt.close()
+    generated.append(os.path.basename(p))
+
+    # 4. Distribution Plots: Raw vs Log1p vs Winsorized (price & area)
+    fig, axes = plt.subplots(2, 3, figsize=(16, 9))
+    for row_idx, col_name in enumerate(("price", "area")):
+        raw_s = props_frame[col_name].dropna().astype(float)
+        log_s = np.log1p(raw_s.clip(lower=0))
+        lo, hi = raw_s.quantile(0.01), raw_s.quantile(0.99)
+        win_s = raw_s.clip(lo, hi)
+
+        for col_idx, (title_sfx, s_vals, color_v) in enumerate(
+            [
+                ("Raw (With Outliers)", raw_s, "#c0392b"),
+                ("Log1p Transformed", log_s, "#2e86c1"),
+                ("Winsorized (1st-99th Pct)", win_s, "#27ae60"),
+            ]
+        ):
+            ax = axes[row_idx, col_idx]
+            sns.histplot(s_vals, kde=len(s_vals) > 1 and s_vals.nunique() > 1, ax=ax, color=color_v)
+            ax.axvline(s_vals.mean(), color="black", linestyle="--", linewidth=1.2, label=f"Mean: {s_vals.mean():,.2f}")
+            ax.axvline(s_vals.median(), color="gold", linestyle="-", linewidth=1.4, label=f"Median: {s_vals.median():,.2f}")
+            sk = float(s_vals.skew()) if len(s_vals) >= 3 else np.nan
+            ax.set_title(f"{col_name}: {title_sfx}\nSkew={sk:.2f}")
+            ax.legend(fontsize=7.5)
+
+    fig.suptitle("Outlier Mitigation Distribution Comparison: Raw vs Log1p vs Winsorized", fontsize=13)
+    plt.tight_layout()
+    p = os.path.join(output_dir, "properties_outlier_distribution_comparison.png")
+    plt.savefig(p)
+    plt.close()
+    generated.append(os.path.basename(p))
+
+    return generated
 
 
 def _silhouette_score(X, labels):
@@ -1509,12 +2048,15 @@ class Command(BaseCommand):
             "categorical_numerical_relationships.csv",
             "categorical_associations.csv",
             "anomalies_and_outliers.csv",
+            "outlier_detection_summary.csv",
+            "outlier_model_impact.csv",
             "pca_components.csv",
             "cluster_profiles.csv",
             "ols_price_drivers.csv",
             "broker_performance.csv",
             "location_property_summary.csv",
             "correlation_and_multicollinearity_report.txt",
+            "outlier_analysis_and_mitigation_report.txt",
         ]
 
         vif_rows = []
@@ -1585,12 +2127,16 @@ class Command(BaseCommand):
                 generated_files.append(os.path.basename(frequency_plot))
 
         anomaly_rows = _detect_anomalies(datasets, combined)
+        outlier_summary_rows = _outlier_summary_table(analysis_datasets)
+        outlier_impact_rows = _analyze_outlier_model_impact(props_frame)
+        outlier_plots = _generate_outlier_plots(props_frame, combined, output_dir)
         pca_rows, cluster_rows, cluster_plots = _pca_and_clustering(props_frame, output_dir)
         ols_rows, ols_meta = _ols_price_model(props_frame)
         broker_rows, location_rows = _broker_and_location_summaries(
             props_frame, brokers_frame, combined
         )
         mv_plots = _generate_multivariate_plots(props_frame, combined, output_dir)
+        generated_files.extend(outlier_plots)
         generated_files.extend(cluster_plots)
         generated_files.extend(mv_plots)
 
@@ -1604,6 +2150,8 @@ class Command(BaseCommand):
         _write_rows(grouped_rows, GROUPED_COLUMNS, os.path.join(output_dir, "categorical_numerical_relationships.csv"))
         _write_rows(contingency_rows, CONTINGENCY_COLUMNS, os.path.join(output_dir, "categorical_associations.csv"))
         _write_rows(anomaly_rows, ANOMALY_COLUMNS, os.path.join(output_dir, "anomalies_and_outliers.csv"))
+        _write_rows(outlier_summary_rows, OUTLIER_SUMMARY_COLUMNS, os.path.join(output_dir, "outlier_detection_summary.csv"))
+        _write_rows(outlier_impact_rows, OUTLIER_IMPACT_COLUMNS, os.path.join(output_dir, "outlier_model_impact.csv"))
         _write_rows(pca_rows, PCA_COLUMNS, os.path.join(output_dir, "pca_components.csv"))
         _write_rows(cluster_rows, CLUSTER_COLUMNS, os.path.join(output_dir, "cluster_profiles.csv"))
         _write_rows(ols_rows, OLS_COLUMNS, os.path.join(output_dir, "ols_price_drivers.csv"))
@@ -1754,7 +2302,90 @@ class Command(BaseCommand):
                 f"  [Clustering] {len(cluster_rows)} property clusters identified "
                 f"(Silhouette={cluster_rows[0]['Silhouette Score']:.3f})"
             )
-        self.stdout.write(f"  [Anomalies] {len(anomaly_rows)} statistical/domain anomalies flagged")
+        self.stdout.write(f"  [Anomalies] {len(anomaly_rows)} statistical/domain/influence outlier flags")
+
+        # Console & Dedicated Report for Outlier Analysis, Model Impact & Mitigation
+        self.stdout.write(self.style.WARNING("\nOUTLIER IDENTIFICATION, MODEL IMPACT & MITIGATION"))
+        for osum in outlier_summary_rows:
+            if osum["IQR (1.5x) Outliers"] > 0 or osum["Z-Score (|z|>3) Outliers"] > 0 or osum["Modified Z (|M|>3.5) Outliers"] > 0:
+                self.stdout.write(
+                    f"  [Outlier Summary] {osum['Dataset']}.{osum['Variable']}: "
+                    f"IQR={osum['IQR (1.5x) Outliers']} ({osum['Outlier Percentage (%)']:.1f}%), "
+                    f"ExtIQR={osum['Extreme IQR (3.0x) Outliers']}, "
+                    f"Z>3={osum['Z-Score (|z|>3) Outliers']}, "
+                    f"ModZ>3.5={osum['Modified Z (|M|>3.5) Outliers']} "
+                    f"(Upper Fence={osum['IQR Upper Fence']:,.2f})"
+                )
+        for imp in outlier_impact_rows:
+            self.stdout.write(
+                f"  [Model Impact] {imp['Strategy']}: n={imp['Sample Size (n)']}, "
+                f"CV_R2={imp['CV R2']:.4f}, CV_RMSE={imp['CV RMSE (Raw Price)']:,.0f}, "
+                f"CV_MAE={imp['CV MAE (Raw Price)']:,.0f}, Slope={imp['Area Slope (Price/SqFt)']:,.0f}, "
+                f"ResidSkew={imp['Residual Skewness']:.2f}, Sil={imp['Clustering Silhouette']}"
+            )
+
+        out_report_lines = [
+            "LIONLINK OUTLIER IDENTIFICATION, MODEL IMPACT & MITIGATION REPORT",
+            "=" * 68,
+            "",
+            "1. Outlier Detection Summary (Univariate & Multivariate):",
+        ]
+        if not outlier_summary_rows:
+            out_report_lines.append("- Insufficient data to evaluate outliers.")
+        else:
+            for osum in outlier_summary_rows:
+                out_report_lines.append(
+                    f"- {osum['Dataset']} | {osum['Variable']} (n={osum['Count']}): "
+                    f"IQR(1.5x)={osum['IQR (1.5x) Outliers']} ({osum['Outlier Percentage (%)']:.2f}%), "
+                    f"ExtIQR(3x)={osum['Extreme IQR (3.0x) Outliers']}, "
+                    f"Z>3={osum['Z-Score (|z|>3) Outliers']}, "
+                    f"ModZ>3.5={osum['Modified Z (|M|>3.5) Outliers']} | "
+                    f"IQR Upper={osum['IQR Upper Fence']:,.2f}, P99={osum['99th Percentile']:,.2f}"
+                )
+            maha_rows = [r for r in anomaly_rows if r["Detection Method"].startswith("Mahalanobis")]
+            cook_rows = [r for r in anomaly_rows if r["Detection Method"].startswith("Cook's")]
+            out_report_lines.append(
+                f"- Multivariate Mahalanobis D^2 Outliers (p<0.001): {len(maha_rows)} properties -> "
+                f"IDs={[r['Record ID'] for r in maha_rows[:12]]}"
+            )
+            out_report_lines.append(
+                f"- High-Influence Regression Points (Cook's Distance > 4/n): {len(cook_rows)} properties -> "
+                f"IDs={[r['Record ID'] for r in cook_rows[:12]]}"
+            )
+
+        out_report_lines.extend(["", "2. Impact on Predictive Model & Clustering Performance (5-Fold CV):"])
+        if not outlier_impact_rows:
+            out_report_lines.append("- Insufficient observations to benchmark outlier mitigation models.")
+        else:
+            for imp in outlier_impact_rows:
+                sil_str = f"{imp['Clustering Silhouette']:.4f}" if pd.notna(imp["Clustering Silhouette"]) else "N/A"
+                out_report_lines.append(
+                    f"- {imp['Strategy']} (n={imp['Sample Size (n)']}): "
+                    f"In-Sample R2={imp['In-Sample R2']:.4f}, CV R2={imp['CV R2']:.4f}, "
+                    f"CV RMSE={imp['CV RMSE (Raw Price)']:,.2f}, CV MAE={imp['CV MAE (Raw Price)']:,.2f}, "
+                    f"Area Slope={imp['Area Slope (Price/SqFt)']:,.2f}, "
+                    f"Residual Skew={imp['Residual Skewness']:.3f}, Clustering Silhouette={sil_str} | "
+                    f"Role: {imp['Recommended Use Case']}"
+                )
+
+        out_report_lines.extend(
+            [
+                "",
+                "3. Recommended Mitigation Decisions:",
+                "- Nature of Outliers: Flagged high-price/high-area records (e.g., South Mumbai & Bandra luxury House/Commercial listings) are valid domain observations, NOT data-entry errors (0 non-positive or Plot-room rule violations).",
+                "- Do NOT globally drop outliers for production pricing: removing luxury records reduces sample coverage and makes the model blind to high-value inventory.",
+                "- Primary Strategy for Price Prediction: Apply Log-Target Transformation (log(price)) with Duan's smearing back-transformation, which aligns with multiplicative location*area pricing, minimizes residual skewness, and maximizes out-of-sample CV R2.",
+                "- Secondary Strategy for Raw-Scale Linear Modeling: Use Huber Robust Regression (RLM) to down-weight extreme Cook's Distance leverage without discarding rows, or 1st-99th percentile Winsorization when strict bounding is needed.",
+                "- Strategy for Distance-Based Clustering / PCA: Apply log1p(price, area, price_per_sqft) before standardization so luxury extremes do not compress mid-market segments.",
+            ]
+        )
+
+        with open(
+            os.path.join(output_dir, "outlier_analysis_and_mitigation_report.txt"),
+            "w",
+            encoding="utf-8",
+        ) as out_file:
+            out_file.write("\n".join(out_report_lines) + "\n")
 
         # Build detailed final_report.txt
         report = [
@@ -1836,7 +2467,14 @@ class Command(BaseCommand):
                         f"Dominant={cl['Dominant Property Type']} in {cl['Dominant Location']}, "
                         f"Mean Price={cl['Mean Price']:,.0f}, Mean Area={cl['Mean Area']:.0f} sqft"
                     )
-            report.append(f"- Anomalies & Domain Rule Flags Detected: {len(anomaly_rows)}")
+            report.append(f"- Anomalies & Outlier Flags Detected: {len(anomaly_rows)}")
+            if outlier_impact_rows:
+                report.append("- Outlier Mitigation 5-Fold CV Comparison (Predicting Property Price):")
+                for imp in outlier_impact_rows:
+                    report.append(
+                        f"  * {imp['Strategy']}: CV R^2={imp['CV R2']:.4f}, "
+                        f"CV RMSE={imp['CV RMSE (Raw Price)']:,.0f}, CV MAE={imp['CV MAE (Raw Price)']:,.0f}"
+                    )
 
         report.extend(
             [

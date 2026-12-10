@@ -55,7 +55,13 @@ Booking-level joined observations: 320
   * Cluster 1 (n=114, 63.33%): Dominant=Flat in Dwarka, Mean Price=30,919,877, Mean Area=1719 sqft
   * Cluster 2 (n=55, 30.56%): Dominant=Plot in Koregaon Park, Mean Price=27,546,782, Mean Area=2102 sqft
   * Cluster 3 (n=11, 6.11%): Dominant=House in South Mumbai, Mean Price=204,941,545, Mean Area=4529 sqft
-- Anomalies & Domain Rule Flags Detected: 32
+- Anomalies & Outlier Flags Detected: 55
+- Outlier Mitigation 5-Fold CV Comparison (Predicting Property Price):
+  * Baseline OLS (Raw Price, With Outliers): CV R^2=0.8329, CV RMSE=20,997,567, CV MAE=15,190,141
+  * Outlier Removal (Drop IQR Price/Area Outliers + OLS): CV R^2=0.8673, CV RMSE=6,004,845, CV MAE=4,496,439
+  * Winsorized OLS (Clip Price & Area at 1st-99th Pct): CV R^2=0.8092, CV RMSE=22,436,675, CV MAE=15,050,412
+  * Log-Target OLS (log(price) + Duan Smearing): CV R^2=0.8534, CV RMSE=19,667,621, CV MAE=6,084,798
+  * Huber Robust Regression (RLM HuberT): CV R^2=0.8179, CV RMSE=21,918,764, CV MAE=13,564,221
 
 Identifiers, free-text, and direct personal/contact fields are excluded from statistical summaries. Numeric foreign keys are treated as identifiers, not measurements.
 
@@ -73,6 +79,7 @@ Output files:
 - booking_relationships_kendall_correlation_heatmap.png
 - booking_relationships_monthly_trend.png
 - booking_relationships_nonlinearity_gap_heatmap.png
+- booking_relationships_outlier_advanced_boxplots.png
 - booking_relationships_property_area_distribution.png
 - booking_relationships_property_available_frequency.png
 - booking_relationships_property_bathrooms_distribution.png
@@ -100,6 +107,9 @@ Output files:
 - multicollinearity_vif.csv
 - numerical_correlations.csv
 - ols_price_drivers.csv
+- outlier_analysis_and_mitigation_report.txt
+- outlier_detection_summary.csv
+- outlier_model_impact.csv
 - pca_components.csv
 - properties_area_distribution.png
 - properties_area_vs_price_scatter.png
@@ -111,6 +121,9 @@ Output files:
 - properties_kendall_correlation_heatmap.png
 - properties_location_frequency.png
 - properties_nonlinearity_gap_heatmap.png
+- properties_outlier_advanced_boxplots.png
+- properties_outlier_distribution_comparison.png
+- properties_outlier_scatterplots.png
 - properties_pca_clusters.png
 - properties_price_by_location_boxplot.png
 - properties_price_by_type_boxplot.png

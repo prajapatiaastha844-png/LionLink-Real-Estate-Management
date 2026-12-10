@@ -1,0 +1,6 @@
+Strategy,Sample Size (n),In-Sample R2,CV RMSE (Raw Price),CV MAE (Raw Price),CV R2,Area Slope (Price/SqFt),Residual Skewness,Clustering Silhouette,Recommended Use Case
+"Baseline OLS (Raw Price, With Outliers)",180,0.8807,20997566.55,15190140.85,0.8329,38807.33,0.799,0.4398,Diagnostic baseline only; inflated RMSE & skewed residuals
+Outlier Removal (Drop IQR Price/Area Outliers + OLS),168,0.9051,6004844.83,4496438.61,0.8673,14232.45,0.358,,Mid-market segment only; loses luxury predictability
+Winsorized OLS (Clip Price & Area at 1st-99th Pct),180,0.8784,22436674.66,15050412.16,0.8092,38444.69,0.748,0.4393,Retains all rows while capping extreme leverage
+Log-Target OLS (log(price) + Duan Smearing),180,0.9677,19667620.91,6084798.29,0.8534,9679.49,-0.97,0.3719,PRIMARY RECOMMENDED: Best fit for multiplicative pricing & skew
+Huber Robust Regression (RLM HuberT),180,0.8668,21918763.92,13564221.27,0.8179,36045.67,2.604,0.4398,Recommended when modeling directly in raw currency units

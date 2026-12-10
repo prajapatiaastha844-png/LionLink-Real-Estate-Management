@@ -1,0 +1,16 @@
+Dataset,Variable,Count,IQR (1.5x) Outliers,Extreme IQR (3.0x) Outliers,Z-Score (|z|>3) Outliers,Modified Z (|M|>3.5) Outliers,IQR Lower Fence,IQR Upper Fence,1st Percentile,99th Percentile,Outlier Percentage (%)
+Properties,price,180,12,8,5,13,-20750750.0,81311250.0,7266790.0,326861810.0,6.67
+Properties,area,180,5,1,5,5,-721.44,4575.46,665.27,6300.9,2.78
+Properties,bedrooms,180,0,0,0,0,-4.5,7.5,0.0,6.0,0.0
+Properties,bathrooms,180,0,0,0,0,-2.0,6.0,0.0,6.0,0.0
+Properties,price_per_sqft,180,12,0,3,15,-4745.01,38808.0,6127.53,52700.01,6.67
+Properties,total_rooms,180,3,0,0,0,-2.12,10.88,0.0,12.0,1.67
+Brokers,experience,25,0,0,0,0,-10.5,25.5,1.0,20.0,0.0
+Booking Relationships,property_price,320,24,17,8,22,-20981375.0,82761625.0,7309000.0,320256640.0,7.5
+Booking Relationships,property_area,320,8,0,8,8,-944.33,4874.08,710.45,6243.7,2.5
+Booking Relationships,property_bedrooms,320,0,0,0,0,-4.5,7.5,0.0,5.81,0.0
+Booking Relationships,property_bathrooms,320,0,0,0,0,-2.0,6.0,0.0,5.62,0.0
+Booking Relationships,property_price_per_sqft,320,23,0,4,23,-4207.44,37762.64,6118.7,50933.01,7.19
+Booking Relationships,property_total_rooms,320,0,0,0,0,-4.0,12.0,0.0,11.43,0.0
+Booking Relationships,broker_experience,320,0,0,0,0,-3.12,25.88,1.0,20.0,0.0
+Booking Relationships,booking_lead_days,320,2,0,0,88,-389.25,648.75,0.0,622.91,0.62
