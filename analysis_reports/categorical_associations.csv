@@ -1,1 +1,343 @@
-Dataset,Variable 1,Variable 2,Category 1,Category 2,Frequency,Chi-square,Cramer's V
+Dataset,Variable 1,Variable 2,Category 1,Category 2,Frequency,Chi-square,Degrees of Freedom,Chi-square p-value,Cramer's V,Significant (p<0.05)
+Properties,property_type,location,Commercial,Andheri,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Bandra,3,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Banjara Hills,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Dwarka,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Gachibowli,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Hinjewadi,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Indiranagar,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Koregaon Park,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Kothrud,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,South Delhi,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,South Mumbai,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Commercial,Whitefield,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Andheri,6,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Bandra,3,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Banjara Hills,5,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Dwarka,10,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Gachibowli,8,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Hinjewadi,3,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Indiranagar,10,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Koregaon Park,5,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Kothrud,4,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,South Delhi,9,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,South Mumbai,5,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Flat,Whitefield,8,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Andheri,6,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Bandra,3,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Banjara Hills,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Dwarka,8,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Gachibowli,4,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Hinjewadi,4,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Indiranagar,3,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Koregaon Park,5,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Kothrud,5,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,South Delhi,9,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,South Mumbai,6,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,House,Whitefield,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Andheri,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Bandra,3,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Banjara Hills,0,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Dwarka,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Gachibowli,4,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Hinjewadi,3,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Indiranagar,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Koregaon Park,7,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Kothrud,1,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,South Delhi,5,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,South Mumbai,0,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,location,Plot,Whitefield,2,31.039754107465328,33,0.5649973273878629,0.23975200963690751,False
+Properties,property_type,available,Commercial,False,5,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,property_type,available,Commercial,True,13,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,property_type,available,Flat,False,25,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,property_type,available,Flat,True,51,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,property_type,available,House,False,14,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,property_type,available,House,True,42,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,property_type,available,Plot,False,7,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,property_type,available,Plot,True,23,1.4572683418532648,3,0.6921672981593228,0.08997741512467525,False
+Properties,location,available,Andheri,False,4,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Andheri,True,11,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Bandra,False,6,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Bandra,True,6,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Banjara Hills,False,2,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Banjara Hills,True,6,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Dwarka,False,10,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Dwarka,True,10,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Gachibowli,False,5,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Gachibowli,True,13,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Hinjewadi,False,3,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Hinjewadi,True,8,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Indiranagar,False,2,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Indiranagar,True,14,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Koregaon Park,False,6,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Koregaon Park,True,13,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Kothrud,False,3,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Kothrud,True,8,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,South Delhi,False,4,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,South Delhi,True,20,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,South Mumbai,False,4,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,South Mumbai,True,9,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Whitefield,False,2,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Properties,location,available,Whitefield,True,11,12.271440849452222,11,0.34358964585859697,0.2611027985025164,False
+Booking Relationships,status,property_type,Approved,Commercial,7,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Approved,Flat,31,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Approved,House,27,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Approved,Plot,22,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Completed,Commercial,15,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Completed,Flat,56,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Completed,House,42,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Completed,Plot,20,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Pending,Commercial,9,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Pending,Flat,21,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Pending,House,11,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Pending,Plot,10,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Rejected,Commercial,3,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Rejected,Flat,28,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Rejected,House,11,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_type,Rejected,Plot,7,13.039134670715356,9,0.1608434413893486,0.11654369115770201,False
+Booking Relationships,status,property_location,Approved,Andheri,10,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Bandra,8,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Banjara Hills,2,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Dwarka,7,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Gachibowli,8,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Hinjewadi,5,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Indiranagar,16,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Koregaon Park,10,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Kothrud,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,South Delhi,3,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,South Mumbai,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Approved,Whitefield,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Andheri,17,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Bandra,10,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Banjara Hills,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Dwarka,8,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Gachibowli,14,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Hinjewadi,4,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Indiranagar,12,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Koregaon Park,10,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Kothrud,7,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,South Delhi,21,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,South Mumbai,9,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Completed,Whitefield,15,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Andheri,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Bandra,9,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Banjara Hills,2,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Dwarka,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Gachibowli,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Hinjewadi,0,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Indiranagar,3,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Koregaon Park,9,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Kothrud,0,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,South Delhi,2,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,South Mumbai,3,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Pending,Whitefield,5,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Andheri,5,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Bandra,2,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Banjara Hills,1,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Dwarka,6,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Gachibowli,5,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Hinjewadi,3,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Indiranagar,5,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Koregaon Park,4,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Kothrud,5,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,South Delhi,2,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,South Mumbai,7,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_location,Rejected,Whitefield,4,45.674392486698466,33,0.07001463876419821,0.21812265396708394,False
+Booking Relationships,status,property_available,Approved,False,20,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,property_available,Approved,True,67,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,property_available,Completed,False,24,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,property_available,Completed,True,109,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,property_available,Pending,False,25,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,property_available,Pending,True,26,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,property_available,Rejected,False,21,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,property_available,Rejected,True,28,24.095809189120118,3,2.385548223542758e-05,0.2744073681882474,True
+Booking Relationships,status,customer_city,Approved,Bangalore,23,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Approved,Delhi,10,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Approved,Hyderabad,8,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Approved,Mumbai,26,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Approved,Pune,20,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Completed,Bangalore,23,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Completed,Delhi,29,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Completed,Hyderabad,13,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Completed,Mumbai,46,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Completed,Pune,22,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Pending,Bangalore,9,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Pending,Delhi,6,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Pending,Hyderabad,9,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Pending,Mumbai,19,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Pending,Pune,8,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Rejected,Bangalore,9,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Rejected,Delhi,7,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Rejected,Hyderabad,5,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Rejected,Mumbai,16,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,status,customer_city,Rejected,Pune,12,12.278357638733818,12,0.42359132631674296,0.1130926870919648,False
+Booking Relationships,property_type,property_location,Commercial,Andheri,1,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Bandra,4,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Banjara Hills,3,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Dwarka,1,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Gachibowli,3,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Hinjewadi,2,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Indiranagar,2,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Koregaon Park,4,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Kothrud,2,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,South Delhi,3,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,South Mumbai,4,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Commercial,Whitefield,5,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Andheri,17,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Bandra,7,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Banjara Hills,6,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Dwarka,9,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Gachibowli,16,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Hinjewadi,0,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Indiranagar,24,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Koregaon Park,5,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Kothrud,8,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,South Delhi,12,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,South Mumbai,14,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Flat,Whitefield,18,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Andheri,15,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Bandra,8,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Banjara Hills,2,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Dwarka,15,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Gachibowli,8,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Hinjewadi,6,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Indiranagar,8,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Koregaon Park,7,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Kothrud,4,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,South Delhi,9,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,South Mumbai,7,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,House,Whitefield,2,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Andheri,5,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Bandra,10,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Banjara Hills,0,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Dwarka,2,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Gachibowli,6,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Hinjewadi,4,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Indiranagar,2,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Koregaon Park,17,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Kothrud,4,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,South Delhi,4,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,South Mumbai,0,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_location,Plot,Whitefield,5,87.85478206149995,33,7.100749285339174e-07,0.3025151202514167,True
+Booking Relationships,property_type,property_available,Commercial,False,9,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,property_available,Commercial,True,25,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,property_available,Flat,False,39,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,property_available,Flat,True,97,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,property_available,House,False,26,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,property_available,House,True,65,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,property_available,Plot,False,16,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,property_available,Plot,True,43,0.10502653530092951,3,0.9912274721326838,0.018116509675304586,False
+Booking Relationships,property_type,customer_city,Commercial,Bangalore,6,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Commercial,Delhi,4,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Commercial,Hyderabad,6,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Commercial,Mumbai,9,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Commercial,Pune,9,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Flat,Bangalore,39,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Flat,Delhi,20,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Flat,Hyderabad,15,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Flat,Mumbai,45,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Flat,Pune,17,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,House,Bangalore,10,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,House,Delhi,20,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,House,Hyderabad,7,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,House,Mumbai,34,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,House,Pune,20,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Plot,Bangalore,9,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Plot,Delhi,8,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Plot,Hyderabad,7,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Plot,Mumbai,19,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_type,customer_city,Plot,Pune,16,21.90604483573549,12,0.03858641752656081,0.15105891798861507,True
+Booking Relationships,property_location,property_available,Andheri,False,14,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Andheri,True,24,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Bandra,False,17,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Bandra,True,12,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Banjara Hills,False,2,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Banjara Hills,True,9,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Dwarka,False,13,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Dwarka,True,14,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Gachibowli,False,4,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Gachibowli,True,29,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Hinjewadi,False,1,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Hinjewadi,True,11,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Indiranagar,False,6,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Indiranagar,True,30,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Koregaon Park,False,11,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Koregaon Park,True,22,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Kothrud,False,3,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Kothrud,True,15,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,South Delhi,False,6,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,South Delhi,True,22,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,South Mumbai,False,9,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,South Mumbai,True,16,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Whitefield,False,4,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,property_available,Whitefield,True,26,35.754437651852456,11,0.0001859019219538495,0.33426429313050915,True
+Booking Relationships,property_location,customer_city,Andheri,Bangalore,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Andheri,Delhi,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Andheri,Hyderabad,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Andheri,Mumbai,35,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Andheri,Pune,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Bandra,Bangalore,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Bandra,Delhi,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Bandra,Hyderabad,3,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Bandra,Mumbai,25,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Bandra,Pune,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Banjara Hills,Bangalore,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Banjara Hills,Delhi,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Banjara Hills,Hyderabad,4,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Banjara Hills,Mumbai,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Banjara Hills,Pune,3,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Dwarka,Bangalore,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Dwarka,Delhi,20,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Dwarka,Hyderabad,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Dwarka,Mumbai,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Dwarka,Pune,4,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Gachibowli,Bangalore,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Gachibowli,Delhi,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Gachibowli,Hyderabad,23,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Gachibowli,Mumbai,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Gachibowli,Pune,5,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Hinjewadi,Bangalore,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Hinjewadi,Delhi,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Hinjewadi,Hyderabad,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Hinjewadi,Mumbai,4,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Hinjewadi,Pune,7,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Indiranagar,Bangalore,29,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Indiranagar,Delhi,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Indiranagar,Hyderabad,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Indiranagar,Mumbai,3,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Indiranagar,Pune,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Koregaon Park,Bangalore,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Koregaon Park,Delhi,3,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Koregaon Park,Hyderabad,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Koregaon Park,Mumbai,5,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Koregaon Park,Pune,22,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Kothrud,Bangalore,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Kothrud,Delhi,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Kothrud,Hyderabad,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Kothrud,Mumbai,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Kothrud,Pune,13,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Delhi,Bangalore,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Delhi,Delhi,21,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Delhi,Hyderabad,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Delhi,Mumbai,3,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Delhi,Pune,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Mumbai,Bangalore,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Mumbai,Delhi,0,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Mumbai,Hyderabad,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Mumbai,Mumbai,22,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,South Mumbai,Pune,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Whitefield,Bangalore,20,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Whitefield,Delhi,3,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Whitefield,Hyderabad,1,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Whitefield,Mumbai,4,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_location,customer_city,Whitefield,Pune,2,616.3970033383096,44,5.479325236198279e-102,0.6939453572566462,True
+Booking Relationships,property_available,customer_city,False,Bangalore,10,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,False,Delhi,15,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,False,Hyderabad,4,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,False,Mumbai,47,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,False,Pune,14,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,True,Bangalore,54,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,True,Delhi,37,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,True,Hyderabad,31,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,True,Mumbai,60,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True
+Booking Relationships,property_available,customer_city,True,Pune,48,23.94387079905424,4,8.197082300027667e-05,0.273540849320617,True

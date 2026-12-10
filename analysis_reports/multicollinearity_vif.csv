@@ -1,0 +1,23 @@
+Dataset,Feature Scope,Variable,VIF,Tolerance (1/VIF),Multicollinearity Severity,Condition Number,Min Eigenvalue
+Properties,All Numerical Features,price,9.508286839870808,0.10517141697984232,Moderate-High (5<=VIF<10),inf,-9.575673587392354e-16
+Properties,All Numerical Features,area,4.549473405727373,0.21980565898925597,Low (VIF<5),inf,-9.575673587392354e-16
+Properties,All Numerical Features,bedrooms,1000799917193443.5,9.992007221626409e-16,Severe (VIF>=10 / Exact),inf,-9.575673587392354e-16
+Properties,All Numerical Features,bathrooms,1000799917193443.5,9.992007221626409e-16,Severe (VIF>=10 / Exact),inf,-9.575673587392354e-16
+Properties,All Numerical Features,price_per_sqft,3.7756722435664,0.2648534977324797,Low (VIF<5),inf,-9.575673587392354e-16
+Properties,All Numerical Features,total_rooms,1000799917193443.5,9.992007221626409e-16,Severe (VIF>=10 / Exact),inf,-9.575673587392354e-16
+Properties,Pruned Base Predictors (Excl. Derived Totals & Target),area,1.083301848736863,0.9231037509683995,Low (VIF<5),2.785209560753339,0.23636600685626558
+Properties,Pruned Base Predictors (Excl. Derived Totals & Target),bedrooms,2.3209907655275828,0.4308504862890701,Low (VIF<5),2.785209560753339,0.23636600685626558
+Properties,Pruned Base Predictors (Excl. Derived Totals & Target),bathrooms,2.4470250451586715,0.4086594871509202,Low (VIF<5),2.785209560753339,0.23636600685626558
+Booking Relationships,All Numerical Features,property_price,9.93854282988855,0.10061837204068415,Moderate-High (5<=VIF<10),inf,7.216449660063512e-16
+Booking Relationships,All Numerical Features,property_area,4.9977872597579065,0.20008854879678095,Low (VIF<5),inf,7.216449660063512e-16
+Booking Relationships,All Numerical Features,property_bedrooms,1000799917193443.5,9.992007221626409e-16,Severe (VIF>=10 / Exact),inf,7.216449660063512e-16
+Booking Relationships,All Numerical Features,property_bathrooms,1000799917193443.5,9.992007221626409e-16,Severe (VIF>=10 / Exact),inf,7.216449660063512e-16
+Booking Relationships,All Numerical Features,property_price_per_sqft,4.116805319455474,0.2429067984522205,Low (VIF<5),inf,7.216449660063512e-16
+Booking Relationships,All Numerical Features,property_total_rooms,1000799917193443.5,9.992007221626409e-16,Severe (VIF>=10 / Exact),inf,7.216449660063512e-16
+Booking Relationships,All Numerical Features,broker_experience,1.1451023135813947,0.8732844114797252,Low (VIF<5),inf,7.216449660063512e-16
+Booking Relationships,All Numerical Features,booking_lead_days,1.0422122860047063,0.9594974204664906,Low (VIF<5),inf,7.216449660063512e-16
+Booking Relationships,Pruned Base Predictors (Excl. Derived Totals & Target),property_area,1.0964693859415142,0.9120181674213567,Low (VIF<5),2.715916076175465,0.25272559895616387
+Booking Relationships,Pruned Base Predictors (Excl. Derived Totals & Target),property_bedrooms,2.1962812303999684,0.4553150963357677,Low (VIF<5),2.715916076175465,0.25272559895616387
+Booking Relationships,Pruned Base Predictors (Excl. Derived Totals & Target),property_bathrooms,2.307801877813545,0.4333127594763112,Low (VIF<5),2.715916076175465,0.25272559895616387
+Booking Relationships,Pruned Base Predictors (Excl. Derived Totals & Target),broker_experience,1.0561315946997436,0.9468517039150772,Low (VIF<5),2.715916076175465,0.25272559895616387
+Booking Relationships,Pruned Base Predictors (Excl. Derived Totals & Target),booking_lead_days,1.0270195126154902,0.9736913346985199,Low (VIF<5),2.715916076175465,0.25272559895616387

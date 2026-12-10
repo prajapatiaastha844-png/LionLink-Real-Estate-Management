@@ -1,1 +1,87 @@
 Dataset,Variable,Month,Frequency
+Properties,created_at,2025-01,7
+Properties,created_at,2025-02,13
+Properties,created_at,2025-03,6
+Properties,created_at,2025-04,9
+Properties,created_at,2025-05,11
+Properties,created_at,2025-06,3
+Properties,created_at,2025-07,8
+Properties,created_at,2025-08,10
+Properties,created_at,2025-09,10
+Properties,created_at,2025-10,4
+Properties,created_at,2025-11,11
+Properties,created_at,2025-12,13
+Properties,created_at,2026-01,10
+Properties,created_at,2026-02,6
+Properties,created_at,2026-03,9
+Properties,created_at,2026-04,7
+Properties,created_at,2026-05,10
+Properties,created_at,2026-06,4
+Properties,created_at,2026-07,11
+Properties,created_at,2026-08,14
+Properties,created_at,2026-09,4
+Bookings,booking_date,2025-02,1
+Bookings,booking_date,2025-03,2
+Bookings,booking_date,2025-04,3
+Bookings,booking_date,2025-05,10
+Bookings,booking_date,2025-06,2
+Bookings,booking_date,2025-07,3
+Bookings,booking_date,2025-08,8
+Bookings,booking_date,2025-09,10
+Bookings,booking_date,2025-10,9
+Bookings,booking_date,2025-11,19
+Bookings,booking_date,2025-12,21
+Bookings,booking_date,2026-01,22
+Bookings,booking_date,2026-02,18
+Bookings,booking_date,2026-03,23
+Bookings,booking_date,2026-04,13
+Bookings,booking_date,2026-05,26
+Bookings,booking_date,2026-06,7
+Bookings,booking_date,2026-07,21
+Bookings,booking_date,2026-08,33
+Bookings,booking_date,2026-09,19
+Bookings,booking_date,2026-10,27
+Bookings,booking_date,2026-11,23
+Booking Relationships,booking_date,2025-02,1
+Booking Relationships,booking_date,2025-03,2
+Booking Relationships,booking_date,2025-04,3
+Booking Relationships,booking_date,2025-05,10
+Booking Relationships,booking_date,2025-06,2
+Booking Relationships,booking_date,2025-07,3
+Booking Relationships,booking_date,2025-08,8
+Booking Relationships,booking_date,2025-09,10
+Booking Relationships,booking_date,2025-10,9
+Booking Relationships,booking_date,2025-11,19
+Booking Relationships,booking_date,2025-12,21
+Booking Relationships,booking_date,2026-01,22
+Booking Relationships,booking_date,2026-02,18
+Booking Relationships,booking_date,2026-03,23
+Booking Relationships,booking_date,2026-04,13
+Booking Relationships,booking_date,2026-05,26
+Booking Relationships,booking_date,2026-06,7
+Booking Relationships,booking_date,2026-07,21
+Booking Relationships,booking_date,2026-08,33
+Booking Relationships,booking_date,2026-09,19
+Booking Relationships,booking_date,2026-10,27
+Booking Relationships,booking_date,2026-11,23
+Booking Relationships,property_created_at,2025-01,7
+Booking Relationships,property_created_at,2025-02,25
+Booking Relationships,property_created_at,2025-03,7
+Booking Relationships,property_created_at,2025-04,22
+Booking Relationships,property_created_at,2025-05,24
+Booking Relationships,property_created_at,2025-06,6
+Booking Relationships,property_created_at,2025-07,6
+Booking Relationships,property_created_at,2025-08,20
+Booking Relationships,property_created_at,2025-09,13
+Booking Relationships,property_created_at,2025-10,5
+Booking Relationships,property_created_at,2025-11,18
+Booking Relationships,property_created_at,2025-12,32
+Booking Relationships,property_created_at,2026-01,21
+Booking Relationships,property_created_at,2026-02,10
+Booking Relationships,property_created_at,2026-03,19
+Booking Relationships,property_created_at,2026-04,7
+Booking Relationships,property_created_at,2026-05,21
+Booking Relationships,property_created_at,2026-06,3
+Booking Relationships,property_created_at,2026-07,21
+Booking Relationships,property_created_at,2026-08,27
+Booking Relationships,property_created_at,2026-09,6

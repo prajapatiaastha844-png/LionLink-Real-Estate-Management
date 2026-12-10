@@ -1,1 +1,55 @@
-Dataset,Variable,Category,Frequency,Percentage
+Dataset,Variable,Category,Frequency,Percentage,Unique Categories,Is Mode,Shannon Entropy
+Properties,property_type,Flat,76,42.22222222222222,4,True,1.8123
+Properties,property_type,House,56,31.11111111111111,4,False,1.8123
+Properties,property_type,Plot,30,16.666666666666664,4,False,1.8123
+Properties,property_type,Commercial,18,10.0,4,False,1.8123
+Properties,location,South Delhi,24,13.333333333333334,12,True,3.5241
+Properties,location,Dwarka,20,11.11111111111111,12,False,3.5241
+Properties,location,Koregaon Park,19,10.555555555555555,12,False,3.5241
+Properties,location,Gachibowli,18,10.0,12,False,3.5241
+Properties,location,Indiranagar,16,8.88888888888889,12,False,3.5241
+Properties,location,Andheri,15,8.333333333333332,12,False,3.5241
+Properties,location,Whitefield,13,7.222222222222221,12,False,3.5241
+Properties,location,South Mumbai,13,7.222222222222221,12,False,3.5241
+Properties,location,Bandra,12,6.666666666666667,12,False,3.5241
+Properties,location,Kothrud,11,6.111111111111111,12,False,3.5241
+Properties,location,Hinjewadi,11,6.111111111111111,12,False,3.5241
+Properties,location,Banjara Hills,8,4.444444444444445,12,False,3.5241
+Properties,available,True,129,71.66666666666667,2,True,0.86
+Properties,available,False,51,28.333333333333332,2,False,0.86
+Customers,city,Mumbai,39,32.5,5,True,2.207
+Customers,city,Bangalore,30,25.0,5,False,2.207
+Customers,city,Pune,23,19.166666666666668,5,False,2.207
+Customers,city,Hyderabad,14,11.666666666666666,5,False,2.207
+Customers,city,Delhi,14,11.666666666666666,5,False,2.207
+Bookings,status,Completed,133,41.5625,4,True,1.8741
+Bookings,status,Approved,87,27.187499999999996,4,False,1.8741
+Bookings,status,Pending,51,15.937499999999998,4,False,1.8741
+Bookings,status,Rejected,49,15.312500000000002,4,False,1.8741
+Booking Relationships,status,Completed,133,41.5625,4,True,1.8741
+Booking Relationships,status,Approved,87,27.187499999999996,4,False,1.8741
+Booking Relationships,status,Pending,51,15.937499999999998,4,False,1.8741
+Booking Relationships,status,Rejected,49,15.312500000000002,4,False,1.8741
+Booking Relationships,property_type,Flat,136,42.5,4,True,1.8339
+Booking Relationships,property_type,House,91,28.4375,4,False,1.8339
+Booking Relationships,property_type,Plot,59,18.4375,4,False,1.8339
+Booking Relationships,property_type,Commercial,34,10.625,4,False,1.8339
+Booking Relationships,property_location,Andheri,38,11.875,12,True,3.5039
+Booking Relationships,property_location,Indiranagar,36,11.25,12,False,3.5039
+Booking Relationships,property_location,Gachibowli,33,10.3125,12,False,3.5039
+Booking Relationships,property_location,Koregaon Park,33,10.3125,12,False,3.5039
+Booking Relationships,property_location,Whitefield,30,9.375,12,False,3.5039
+Booking Relationships,property_location,Bandra,29,9.0625,12,False,3.5039
+Booking Relationships,property_location,South Delhi,28,8.75,12,False,3.5039
+Booking Relationships,property_location,Dwarka,27,8.4375,12,False,3.5039
+Booking Relationships,property_location,South Mumbai,25,7.8125,12,False,3.5039
+Booking Relationships,property_location,Kothrud,18,5.625,12,False,3.5039
+Booking Relationships,property_location,Hinjewadi,12,3.75,12,False,3.5039
+Booking Relationships,property_location,Banjara Hills,11,3.4375000000000004,12,False,3.5039
+Booking Relationships,property_available,True,230,71.875,2,True,0.8571
+Booking Relationships,property_available,False,90,28.125,2,False,0.8571
+Booking Relationships,customer_city,Mumbai,107,33.4375,5,True,2.2268
+Booking Relationships,customer_city,Bangalore,64,20.0,5,False,2.2268
+Booking Relationships,customer_city,Pune,62,19.375,5,False,2.2268
+Booking Relationships,customer_city,Delhi,52,16.25,5,False,2.2268
+Booking Relationships,customer_city,Hyderabad,35,10.9375,5,False,2.2268

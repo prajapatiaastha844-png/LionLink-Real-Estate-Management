@@ -1,0 +1,5 @@
+Component,Explained Variance Ratio,Cumulative Variance Ratio,Top Feature Loadings
+PC1,0.5956,0.5956,bathrooms=-0.47; total_rooms=-0.47; bedrooms=-0.41
+PC2,0.2549,0.8505,area=-0.56; price=-0.48; bedrooms=+0.43
+PC3,0.1037,0.9543,price_per_sqft=+0.76; area=-0.61; bedrooms=-0.20
+PC4,0.0351,0.9894,bathrooms=+0.75; bedrooms=-0.63; price_per_sqft=-0.19

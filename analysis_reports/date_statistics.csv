@@ -1,3 +1,5 @@
 Dataset,Variable,Count,Missing,Minimum,Maximum
-Properties,created_at,0,0,,
-Bookings,booking_date,0,0,,
+Properties,created_at,180,0,2025-01-06 04:30:00,2026-09-16 04:30:00
+Bookings,booking_date,320,0,2025-02-23 00:00:00,2026-11-27 00:00:00
+Booking Relationships,booking_date,320,0,2025-02-23 00:00:00,2026-11-27 00:00:00
+Booking Relationships,property_created_at,320,0,2025-01-07 04:30:00,2026-09-16 04:30:00

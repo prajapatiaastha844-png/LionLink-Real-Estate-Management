@@ -155,3 +155,113 @@ class RunAnalysisCommandTests(TestCase):
             report = (output_dir / "final_report.txt").read_text(encoding="utf-8")
             self.assertIn("Total Properties: 0", report)
             self.assertIn("Booking-level joined observations: 0", report)
+
+    def test_seeded_dataset_produces_multivariate_and_hidden_pattern_reports(self):
+        call_command("seed_data", "--reset", stdout=StringIO())
+        with TemporaryDirectory() as temp_dir:
+            output_dir = self.run_analysis(temp_dir)
+
+            with (output_dir / "numerical_correlations.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                corrs = list(csv.DictReader(file))
+            area_price = next(
+                row
+                for row in corrs
+                if row["Dataset"] == "Properties"
+                and {row["Variable 1"], row["Variable 2"]} == {"area", "price"}
+            )
+            self.assertGreater(float(area_price["Pearson"]), 0.4)
+            self.assertLess(float(area_price["Pearson p-value"]), 0.05)
+            self.assertGreater(float(area_price["Kendall"]), 0.3)
+            self.assertLess(float(area_price["Kendall p-value"]), 0.05)
+            self.assertNotEqual(area_price["Relationship Type"], "")
+            self.assertNotEqual(area_price["Collinearity Risk"], "")
+
+            with (output_dir / "multicollinearity_vif.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                vifs = list(csv.DictReader(file))
+            self.assertTrue(
+                any(
+                    row["Dataset"] == "Properties"
+                    and row["Feature Scope"] == "All Numerical Features"
+                    and row["Variable"] == "total_rooms"
+                    and row["Multicollinearity Severity"] == "Severe (VIF>=10 / Exact)"
+                    for row in vifs
+                )
+            )
+            self.assertTrue(
+                any(
+                    row["Dataset"] == "Properties"
+                    and row["Feature Scope"].startswith("Pruned Base Predictors")
+                    and row["Variable"] == "area"
+                    and float(row["VIF"]) < 5.0
+                    for row in vifs
+                )
+            )
+
+            with (output_dir / "categorical_numerical_relationships.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                grouped = list(csv.DictReader(file))
+            type_price = next(
+                row
+                for row in grouped
+                if row["Dataset"] == "Properties"
+                and row["Category Variable"] == "property_type"
+                and row["Numerical Variable"] == "price"
+            )
+            self.assertNotEqual(type_price["ANOVA p-value"], "")
+            self.assertNotEqual(type_price["Eta Squared"], "")
+
+            with (output_dir / "categorical_associations.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                cats = list(csv.DictReader(file))
+            city_loc = next(
+                row
+                for row in cats
+                if row["Dataset"] == "Booking Relationships"
+                and {row["Variable 1"], row["Variable 2"]}
+                == {"customer_city", "property_location"}
+            )
+            self.assertLess(float(city_loc["Chi-square p-value"]), 0.05)
+
+            with (output_dir / "pca_components.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                pca = list(csv.DictReader(file))
+            self.assertGreaterEqual(len(pca), 2)
+
+            with (output_dir / "cluster_profiles.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                clusters = list(csv.DictReader(file))
+            self.assertGreaterEqual(len(clusters), 2)
+
+            with (output_dir / "ols_price_drivers.csv").open(
+                encoding="utf-8", newline=""
+            ) as file:
+                ols = list(csv.DictReader(file))
+            self.assertTrue(any(row["Term"] == "area" for row in ols))
+
+            for expected_file in (
+                "anomalies_and_outliers.csv",
+                "broker_performance.csv",
+                "location_property_summary.csv",
+                "properties_pca_clusters.png",
+                "properties_area_vs_price_scatter.png",
+                "properties_price_by_type_boxplot.png",
+                "booking_relationships_city_vs_location_heatmap.png",
+                "properties_spearman_correlation_heatmap.png",
+                "properties_kendall_correlation_heatmap.png",
+                "properties_comprehensive_correlation_heatmaps.png",
+                "properties_nonlinearity_gap_heatmap.png",
+                "properties_vif_multicollinearity.png",
+                "booking_relationships_comprehensive_correlation_heatmaps.png",
+                "booking_relationships_vif_multicollinearity.png",
+                "correlation_and_multicollinearity_report.txt",
+            ):
+                self.assertTrue((output_dir / expected_file).is_file(), expected_file)
+

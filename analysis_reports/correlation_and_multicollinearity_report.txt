@@ -1,0 +1,59 @@
+LIONLINK CORRELATION & MULTICOLLINEARITY INTERPRETATION REPORT
+================================================================
+
+1. Correlation Methods Used:
+- Pearson r: Measures linear association (sensitive to extreme values/outliers).
+- Spearman rho: Rank-based monotonic association (captures non-linear monotonic curves).
+- Kendall tau: Pairwise concordance/discordance measure (robust to ties in discrete counts like bedrooms/bathrooms/experience).
+
+2. Linear vs Non-Linear & Outlier-Influenced Pairs:
+- Properties | bedrooms vs total_rooms: r=0.946 (p=1.02e-88), rho=0.960 (p=1.18e-100), tau=0.908 (p=5.96e-54) | Gap=+0.015 -> Linear & Monotonic
+- Booking Relationships | property_bedrooms vs property_total_rooms: r=0.942 (p=2.76e-152), rho=0.957 (p=1.69e-173), tau=0.904 (p=3.83e-94) | Gap=+0.016 -> Linear & Monotonic
+- Properties | bathrooms vs total_rooms: r=0.925 (p=1.36e-76), rho=0.892 (p=3.16e-63), tau=0.832 (p=1.07e-45) | Gap=-0.033 -> Linear & Monotonic
+- Booking Relationships | property_bathrooms vs property_total_rooms: r=0.919 (p=3.10e-130), rho=0.888 (p=3.71e-109), tau=0.825 (p=3.92e-79) | Gap=-0.031 -> Linear & Monotonic
+- Properties | price vs area: r=0.790 (p=9.60e-40), rho=0.709 (p=7.50e-29), tau=0.525 (p=1.33e-25) | Gap=-0.081 -> Outlier-Influenced Linear
+- Booking Relationships | property_price vs property_area: r=0.771 (p=2.23e-64), rho=0.701 (p=1.59e-48), tau=0.515 (p=1.56e-42) | Gap=-0.071 -> Linear & Monotonic
+- Properties | bedrooms vs bathrooms: r=0.751 (p=7.44e-34), rho=0.738 (p=3.22e-32), tau=0.702 (p=1.26e-30) | Gap=-0.013 -> Linear & Monotonic
+- Properties | price vs price_per_sqft: r=0.748 (p=1.87e-33), rho=0.678 (p=1.46e-25), tau=0.493 (p=8.96e-23) | Gap=-0.070 -> Linear & Monotonic
+- Booking Relationships | property_price vs property_price_per_sqft: r=0.733 (p=3.27e-55), rho=0.679 (p=1.12e-44), tau=0.499 (p=5.09e-40) | Gap=-0.054 -> Linear & Monotonic
+- Booking Relationships | property_bedrooms vs property_bathrooms: r=0.732 (p=7.19e-55), rho=0.724 (p=3.85e-53), tau=0.689 (p=1.37e-51) | Gap=-0.008 -> Linear & Monotonic
+- Booking Relationships | property_bathrooms vs property_price_per_sqft: r=0.513 (p=6.51e-23), rho=0.455 (p=8.64e-18), tau=0.351 (p=2.44e-17) | Gap=-0.058 -> Linear & Monotonic
+- Properties | bathrooms vs price_per_sqft: r=0.509 (p=2.97e-13), rho=0.404 (p=1.86e-08), tau=0.310 (p=2.07e-08) | Gap=-0.105 -> Outlier-Influenced Linear
+
+Notable Non-Linear / Outlier-Driven Divergences (| |rho| - |r| | >= 0.08):
+- Properties (area vs price_per_sqft): r=0.336, rho=0.031, tau=0.018, Gap=-0.305 [Outlier-Influenced Linear]
+- Booking Relationships (property_area vs property_price_per_sqft): r=0.283, rho=0.018, tau=0.014, Gap=-0.265 [Outlier-Influenced Linear]
+- Booking Relationships (property_price vs broker_experience): r=0.154, rho=0.353, tau=0.246, Gap=+0.199 [Non-linear Monotonic]
+- Properties (price vs bathrooms): r=0.507, rho=0.366, tau=0.285, Gap=-0.141 [Outlier-Influenced Linear]
+- Booking Relationships (property_price vs property_bathrooms): r=0.480, rho=0.359, tau=0.283, Gap=-0.121 [Outlier-Influenced Linear]
+- Properties (bathrooms vs price_per_sqft): r=0.509, rho=0.404, tau=0.310, Gap=-0.105 [Outlier-Influenced Linear]
+- Properties (price_per_sqft vs total_rooms): r=0.424, rho=0.327, tau=0.239, Gap=-0.097 [Outlier-Influenced Linear]
+- Properties (price vs area): r=0.790, rho=0.709, tau=0.525, Gap=-0.081 [Outlier-Influenced Linear]
+
+3. Multicollinearity Diagnostics (VIF, Tolerance & Condition Number):
+- Properties — All Numerical Features (Condition Number=inf, Min Eigenvalue=-0.000000):
+  * price: VIF=9.508, Tolerance=0.1052 [Moderate-High (5<=VIF<10)]
+  * area: VIF=4.549, Tolerance=0.2198 [Low (VIF<5)]
+  * bedrooms: VIF=1000799917193443.500, Tolerance=0.0000 [Severe (VIF>=10 / Exact)]
+  * bathrooms: VIF=1000799917193443.500, Tolerance=0.0000 [Severe (VIF>=10 / Exact)]
+  * price_per_sqft: VIF=3.776, Tolerance=0.2649 [Low (VIF<5)]
+  * total_rooms: VIF=1000799917193443.500, Tolerance=0.0000 [Severe (VIF>=10 / Exact)]
+- Properties — Pruned Base Predictors (Excl. Derived Totals & Target) (Condition Number=2.79, Min Eigenvalue=0.236366):
+  * area: VIF=1.083, Tolerance=0.9231 [Low (VIF<5)]
+  * bedrooms: VIF=2.321, Tolerance=0.4309 [Low (VIF<5)]
+  * bathrooms: VIF=2.447, Tolerance=0.4087 [Low (VIF<5)]
+- Booking Relationships — All Numerical Features (Condition Number=inf, Min Eigenvalue=0.000000):
+  * property_price: VIF=9.939, Tolerance=0.1006 [Moderate-High (5<=VIF<10)]
+  * property_area: VIF=4.998, Tolerance=0.2001 [Low (VIF<5)]
+  * property_bedrooms: VIF=1000799917193443.500, Tolerance=0.0000 [Severe (VIF>=10 / Exact)]
+  * property_bathrooms: VIF=1000799917193443.500, Tolerance=0.0000 [Severe (VIF>=10 / Exact)]
+  * property_price_per_sqft: VIF=4.117, Tolerance=0.2429 [Low (VIF<5)]
+  * property_total_rooms: VIF=1000799917193443.500, Tolerance=0.0000 [Severe (VIF>=10 / Exact)]
+  * broker_experience: VIF=1.145, Tolerance=0.8733 [Low (VIF<5)]
+  * booking_lead_days: VIF=1.042, Tolerance=0.9595 [Low (VIF<5)]
+- Booking Relationships — Pruned Base Predictors (Excl. Derived Totals & Target) (Condition Number=2.72, Min Eigenvalue=0.252726):
+  * property_area: VIF=1.096, Tolerance=0.9120 [Low (VIF<5)]
+  * property_bedrooms: VIF=2.196, Tolerance=0.4553 [Low (VIF<5)]
+  * property_bathrooms: VIF=2.308, Tolerance=0.4333 [Low (VIF<5)]
+  * broker_experience: VIF=1.056, Tolerance=0.9469 [Low (VIF<5)]
+  * booking_lead_days: VIF=1.027, Tolerance=0.9737 [Low (VIF<5)]

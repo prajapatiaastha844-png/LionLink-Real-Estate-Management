@@ -1,30 +1,122 @@
-LIONLINK STATISTICAL ANALYSIS REPORT
+LIONLINK IN-DEPTH STATISTICAL ANALYSIS REPORT
+=======================================================
 
-Total Properties: 0
-Total Customers: 0
-Total Brokers: 0
-Total Bookings: 0
-Booking-level joined observations: 0
+Total Properties: 180
+Total Customers: 120
+Total Brokers: 25
+Total Bookings: 320
+Booking-level joined observations: 320
 
-Univariate analysis:
-- Numerical: descriptive statistics, skewness, kurtosis, IQR outlier counts.
-- Categorical: complete frequency and percentage distributions.
-- Dates: missingness, range, and month-level observation counts.
+1. Univariate analysis:
+- Numerical: count, missingness, mean, std, variance, quartiles, range, IQR, CV%, skewness, kurtosis, IQR & Z-score outliers, Shapiro-Wilk/D'Agostino normality tests.
+- Categorical: frequency, percentage, unique categories, mode indicator, Shannon entropy (bits).
+- Dates: missingness, date span, and monthly frequency distributions.
 
-Multivariate analysis:
-- Pairwise Pearson and Spearman correlations for numerical variables.
-- Numerical summaries across categorical groups.
-- Categorical contingency tables with chi-square statistics and Cramer's V.
-- Booking-level analysis joined to property, customer, and broker attributes.
-- Distribution plots and numerical correlation heatmaps where data permits.
+2. Multivariate & Hidden Pattern analysis:
+- Numerical vs Numerical: Pearson, Spearman & Kendall correlations with p-values, non-linearity gaps, heatmaps, and VIF multicollinearity diagnostics.
+- Categorical vs Numerical: Group summaries, One-Way ANOVA (F, p), Kruskal-Wallis (H, p), and Eta-squared effect sizes.
+- Categorical vs Categorical: Contingency tables, Chi-square test (chi2, dof, p-value), and Cramer's V.
+- Hidden Patterns: PCA dimensionality reduction, K-Means clustering (silhouette-selected), OLS log(price) regression drivers, broker conversion profiling, and anomaly detection.
+
+3. Key Statistical Findings:
+- Strongest Significant Numerical Correlations:
+  * Properties (bedrooms vs total_rooms): r=0.946 (p=1.02e-88), rho=0.960, tau=0.908 [Linear & Monotonic]
+  * Booking Relationships (property_bedrooms vs property_total_rooms): r=0.942 (p=2.76e-152), rho=0.957, tau=0.904 [Linear & Monotonic]
+  * Properties (bathrooms vs total_rooms): r=0.925 (p=1.36e-76), rho=0.892, tau=0.832 [Linear & Monotonic]
+  * Booking Relationships (property_bathrooms vs property_total_rooms): r=0.919 (p=3.10e-130), rho=0.888, tau=0.825 [Linear & Monotonic]
+  * Properties (price vs area): r=0.790 (p=9.60e-40), rho=0.709, tau=0.525 [Outlier-Influenced Linear]
+  * Booking Relationships (property_price vs property_area): r=0.771 (p=2.23e-64), rho=0.701, tau=0.515 [Linear & Monotonic]
+- Multicollinearity Diagnostics (VIF):
+  * Properties (All Numerical Features): Cond#=inf, Severe VIF>=10=['bedrooms', 'bathrooms', 'total_rooms']
+  * Properties (Pruned Base Predictors (Excl. Derived Totals & Target)): Cond#=2.79, Severe VIF>=10=None
+  * Booking Relationships (All Numerical Features): Cond#=inf, Severe VIF>=10=['property_bedrooms', 'property_bathrooms', 'property_total_rooms']
+  * Booking Relationships (Pruned Base Predictors (Excl. Derived Totals & Target)): Cond#=2.72, Severe VIF>=10=None
+- Significant Categorical -> Numerical Relationships:
+  * Booking Relationships (property_type -> property_bedrooms): ANOVA F=603.77 (p=1.87e-130), Kruskal H=262.92, Eta^2=0.851
+  * Properties (location -> price_per_sqft): ANOVA F=75.54 (p=4.08e-59), Kruskal H=138.83, Eta^2=0.832
+  * Booking Relationships (property_location -> property_price_per_sqft): ANOVA F=126.22 (p=4.58e-107), Kruskal H=249.72, Eta^2=0.818
+  * Properties (property_type -> bedrooms): ANOVA F=257.27 (p=4.32e-64), Kruskal H=138.13, Eta^2=0.814
+  * Booking Relationships (property_type -> property_total_rooms): ANOVA F=356.02 (p=5.56e-101), Kruskal H=237.12, Eta^2=0.772
+  * Properties (property_type -> total_rooms): ANOVA F=160.92 (p=3.29e-50), Kruskal H=124.86, Eta^2=0.733
+- Significant Categorical <-> Categorical Associations:
+  * Booking Relationships (property_location vs customer_city): Chi2=616.40 (p=5.48e-102), Cramer's V=0.694
+  * Booking Relationships (property_location vs property_available): Chi2=35.75 (p=1.86e-04), Cramer's V=0.334
+  * Booking Relationships (property_type vs property_location): Chi2=87.85 (p=7.10e-07), Cramer's V=0.303
+  * Booking Relationships (status vs property_available): Chi2=24.10 (p=2.39e-05), Cramer's V=0.274
+  * Booking Relationships (property_available vs customer_city): Chi2=23.94 (p=8.20e-05), Cramer's V=0.274
+  * Booking Relationships (property_type vs customer_city): Chi2=21.91 (p=3.86e-02), Cramer's V=0.151
+- Price Drivers OLS Regression (log_price): R^2=0.9677, Adj R^2=0.9643, F=285.05 (p=3.35e-111)
+- PCA Variance Explained:
+  * PC1: 59.6% (Cumulative 59.6%) | bathrooms=-0.47; total_rooms=-0.47; bedrooms=-0.41
+  * PC2: 25.5% (Cumulative 85.0%) | area=-0.56; price=-0.48; bedrooms=+0.43
+  * PC3: 10.4% (Cumulative 95.4%) | price_per_sqft=+0.76; area=-0.61; bedrooms=-0.20
+  * PC4: 3.5% (Cumulative 98.9%) | bathrooms=+0.75; bedrooms=-0.63; price_per_sqft=-0.19
+- K-Means Property Clusters (Silhouette=0.414):
+  * Cluster 1 (n=114, 63.33%): Dominant=Flat in Dwarka, Mean Price=30,919,877, Mean Area=1719 sqft
+  * Cluster 2 (n=55, 30.56%): Dominant=Plot in Koregaon Park, Mean Price=27,546,782, Mean Area=2102 sqft
+  * Cluster 3 (n=11, 6.11%): Dominant=House in South Mumbai, Mean Price=204,941,545, Mean Area=4529 sqft
+- Anomalies & Domain Rule Flags Detected: 32
 
 Identifiers, free-text, and direct personal/contact fields are excluded from statistical summaries. Numeric foreign keys are treated as identifiers, not measurements.
 
 Output files:
 - all_categorical_statistics.csv
 - all_numerical_statistics.csv
+- anomalies_and_outliers.csv
+- booking_relationships_booking_lead_days_distribution.png
+- booking_relationships_broker_exp_vs_status.png
+- booking_relationships_broker_experience_distribution.png
+- booking_relationships_city_vs_location_heatmap.png
+- booking_relationships_comprehensive_correlation_heatmaps.png
+- booking_relationships_correlation_heatmap.png
+- booking_relationships_customer_city_frequency.png
+- booking_relationships_kendall_correlation_heatmap.png
+- booking_relationships_monthly_trend.png
+- booking_relationships_nonlinearity_gap_heatmap.png
+- booking_relationships_property_area_distribution.png
+- booking_relationships_property_available_frequency.png
+- booking_relationships_property_bathrooms_distribution.png
+- booking_relationships_property_bedrooms_distribution.png
+- booking_relationships_property_location_frequency.png
+- booking_relationships_property_price_distribution.png
+- booking_relationships_property_price_per_sqft_distribution.png
+- booking_relationships_property_total_rooms_distribution.png
+- booking_relationships_property_type_frequency.png
+- booking_relationships_spearman_correlation_heatmap.png
+- booking_relationships_status_by_type.png
+- booking_relationships_status_frequency.png
+- booking_relationships_vif_multicollinearity.png
+- bookings_status_frequency.png
+- broker_performance.csv
+- brokers_experience_distribution.png
 - categorical_associations.csv
 - categorical_numerical_relationships.csv
+- cluster_profiles.csv
+- correlation_and_multicollinearity_report.txt
+- customers_city_frequency.png
 - date_statistics.csv
+- location_property_summary.csv
 - monthly_date_distribution.csv
+- multicollinearity_vif.csv
 - numerical_correlations.csv
+- ols_price_drivers.csv
+- pca_components.csv
+- properties_area_distribution.png
+- properties_area_vs_price_scatter.png
+- properties_available_frequency.png
+- properties_bathrooms_distribution.png
+- properties_bedrooms_distribution.png
+- properties_comprehensive_correlation_heatmaps.png
+- properties_correlation_heatmap.png
+- properties_kendall_correlation_heatmap.png
+- properties_location_frequency.png
+- properties_nonlinearity_gap_heatmap.png
+- properties_pca_clusters.png
+- properties_price_by_location_boxplot.png
+- properties_price_by_type_boxplot.png
+- properties_price_distribution.png
+- properties_price_per_sqft_distribution.png
+- properties_property_type_frequency.png
+- properties_spearman_correlation_heatmap.png
+- properties_total_rooms_distribution.png
+- properties_vif_multicollinearity.png
